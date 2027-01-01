@@ -11,7 +11,7 @@ const { siteTitle, entry, sidebar, locale } = Astro.locals.starlightRoute
 const activeLocale = resolveLocale(locale)
 const t = messages(locale)
 const prefix = `/${activeLocale}/`
-const docsHref = `${prefix}components/button/`
+const docsHref = `${prefix}installation/`
 const createHref = `${prefix}create/`
 
 function parseDocId(id: string) {
