@@ -72,6 +72,7 @@ export default defineConfig({
     starlight({
       title: 'akukui',
       favicon: '/favicon.png',
+      head: [{ tag: 'link', attrs: { rel: 'sitemap', href: '/sitemap.xml' } }],
       defaultLocale: 'en',
       locales: {
         en: { label: en['locale.label'], lang: 'en' },

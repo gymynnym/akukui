@@ -31,6 +31,8 @@ func setupValidWeb(t *testing.T) string {
 	for _, asset := range []string{
 		"dist/index.html",
 		"dist/404.html",
+		"dist/sitemap.xml",
+		"dist/llms.txt",
 		"dist/pagefind/pagefind.js",
 		"dist/pagefind/pagefind.en_hash.pf_meta",
 		"dist/pagefind/wasm.en.pagefind",

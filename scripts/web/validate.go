@@ -17,7 +17,7 @@ import (
 )
 
 var (
-	requiredAssets  = []string{"index.html", "404.html", "pagefind/pagefind.js"}
+	requiredAssets  = []string{"index.html", "404.html", "sitemap.xml", "llms.txt", "pagefind/pagefind.js"}
 	locales         = []string{"en", "ko", "ja"}
 	createPresetsRe = regexp.MustCompile(`data-create-presets="([^"]+)"`)
 )
