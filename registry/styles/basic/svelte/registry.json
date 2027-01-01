@@ -1,0 +1,383 @@
+{
+  "name": "akukui",
+  "homepage": "https://ui.akuk.in",
+  "items": [
+    {
+      "name": "button",
+      "title": "Button",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/button.svelte",
+          "type": "registry:ui",
+          "target": "button.svelte"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/alert.svelte",
+          "type": "registry:ui",
+          "target": "alert.svelte"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/badge.svelte",
+          "type": "registry:ui",
+          "target": "badge.svelte"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/button-group.svelte",
+          "type": "registry:ui",
+          "target": "button-group.svelte"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/card.svelte",
+          "type": "registry:ui",
+          "target": "card.svelte"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/checkbox.svelte",
+          "type": "registry:ui",
+          "target": "checkbox.svelte"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/input.svelte",
+          "type": "registry:ui",
+          "target": "input.svelte"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/input-group.svelte",
+          "type": "registry:ui",
+          "target": "input-group.svelte"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/kbd.svelte",
+          "type": "registry:ui",
+          "target": "kbd.svelte"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/label.svelte",
+          "type": "registry:ui",
+          "target": "label.svelte"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/progress.svelte",
+          "type": "registry:ui",
+          "target": "progress.svelte"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/separator.svelte",
+          "type": "registry:ui",
+          "target": "separator.svelte"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/skeleton.svelte",
+          "type": "registry:ui",
+          "target": "skeleton.svelte"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/slider.svelte",
+          "type": "registry:ui",
+          "target": "slider.svelte"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/switch.svelte",
+          "type": "registry:ui",
+          "target": "switch.svelte"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/textarea.svelte",
+          "type": "registry:ui",
+          "target": "textarea.svelte"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/toggle.svelte",
+          "type": "registry:ui",
+          "target": "toggle.svelte"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/combobox.svelte",
+          "type": "registry:ui",
+          "target": "combobox.svelte"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/command.svelte",
+          "type": "registry:ui",
+          "target": "command.svelte"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/context-menu.svelte",
+          "type": "registry:ui",
+          "target": "context-menu.svelte"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/dialog.svelte",
+          "type": "registry:ui",
+          "target": "dialog.svelte"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/dropdown-menu.svelte",
+          "type": "registry:ui",
+          "target": "dropdown-menu.svelte"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/hover-card.svelte",
+          "type": "registry:ui",
+          "target": "hover-card.svelte"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/popover.svelte",
+          "type": "registry:ui",
+          "target": "popover.svelte"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/select.svelte",
+          "type": "registry:ui",
+          "target": "select.svelte"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/sidebar.svelte",
+          "type": "registry:ui",
+          "target": "sidebar.svelte"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/tabs.svelte",
+          "type": "registry:ui",
+          "target": "tabs.svelte"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/toggle-group.svelte",
+          "type": "registry:ui",
+          "target": "toggle-group.svelte"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/tooltip.svelte",
+          "type": "registry:ui",
+          "target": "tooltip.svelte"
+        }
+      ]
+    }
+  ]
+}

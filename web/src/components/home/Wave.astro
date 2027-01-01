@@ -1,0 +1,100 @@
+---
+import { ArrowRight, Blocks } from '@lucide/astro'
+import Wave from '../../../../registry/effects/astro/components/wave.astro'
+import Button from '../../../../registry/styles/basic/astro/components/button.astro'
+import { messages, type Locale } from '../../locales'
+import BrandIcon from '../docs/BrandIcon.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const t = messages(locale)
+---
+
+<section class="hero-wave not-content">
+  <Wave />
+  <div class="intro">
+    <div class="frameworks" translate="no">
+      <span>
+        <BrandIcon name="react" />
+        React
+      </span>
+      <span>
+        <BrandIcon name="astro" />
+        Astro
+      </span>
+      <span>
+        <BrandIcon name="svelte" />
+        Svelte
+      </span>
+    </div>
+    <div class="wordmark" translate="no">
+      akukui
+    </div>
+    <div class="actions">
+      <form action={`/${locale}/installation/`}>
+        <Button type="submit">
+          {t('home.start')}
+          <ArrowRight size={16} />
+        </Button>
+      </form>
+      <form action={`/${locale}/components/button/`}>
+        <Button type="submit" variant="outline">
+          <Blocks size={16} />
+          {t('sidebar.components')}
+        </Button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<style>
+  .hero-wave {
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    min-height: calc(100svh - var(--sl-nav-height));
+    place-items: center;
+    padding: 4rem 1rem max(9rem, 22svh);
+    text-align: center;
+    color: var(--sl-color-white);
+  }
+  .wordmark {
+    font: 700 min(19vw, 33svh, 20rem)/1.1 var(--__sl-font-mono);
+    letter-spacing: -0.055em;
+    padding-right: 0.055em;
+    margin: 0.02em 0 0.055em;
+    transform: scaleX(1.05);
+  }
+  .actions,
+  .frameworks,
+  span {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+  }
+  .actions {
+    flex-wrap: wrap;
+  }
+  .frameworks {
+    gap: 1.5rem;
+    color: var(--sl-color-gray-2);
+    font: 500 0.875rem/1.5 var(--__sl-font-mono);
+  }
+  .frameworks :global(svg) {
+    width: 1.125rem;
+    height: 1.125rem;
+  }
+  @media (width < 48rem) {
+    .wordmark {
+      font-size: min(26vw, 33svh);
+      margin: 0.16em 0 0.25em;
+    }
+    .frameworks {
+      font-size: 0.75rem;
+      gap: 1rem;
+    }
+  }
+</style>

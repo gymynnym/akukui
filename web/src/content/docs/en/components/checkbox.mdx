@@ -1,0 +1,23 @@
+---
+title: Checkbox
+description: Toggle a binary choice in a form or settings list.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Toggle a binary choice in a form or settings list.
+
+<ComponentExample component="checkbox" />
+
+## Installation
+
+<ComponentInstall component="checkbox" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Pair Checkbox with a `Label` using matching `id` and `for` (`htmlFor` in React) attributes.
+
+React wraps Base UI Checkbox and supports `checked`, `defaultChecked`, `onCheckedChange` and `indeterminate`. Astro and Svelte render a native checkbox input, and Svelte supports `bind:checked`.

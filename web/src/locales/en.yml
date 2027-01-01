@@ -1,0 +1,78 @@
+locale.label: English
+sidebar.gettingStarted: Getting Started
+sidebar.components: Components
+sidebar.effects: Effects
+nav.main: Main
+footer.relatedSites: Related sites
+theme.darkMode: Dark mode
+search.trigger: Search...
+search.title: Search documentation
+search.placeholder: Search documentation...
+search.close: Close search
+search.searching: Searching...
+search.empty: No results found.
+search.results: Results
+search.navigate: Navigate
+search.open: Open
+tabs.framework: Framework
+tabs.package-manager: Package manager
+code.copy: Copy code
+code.copied: Code copied
+code.copyError: Copy failed. Select and copy the code manually.
+code.view: View Code
+code.hide: Hide Code
+install.source: Component source
+style.pickerLabel: Style
+style.unavailable: This component is unavailable in this style.
+style.basic.description: Neutral palette with medium-weight labels and soft corners.
+style.glass.description: Neutral surfaces, blue primary actions and subtle backdrop blur accents.
+style.tactile.description: Tactile surfaces with specular highlights, recessed inputs and spring press feedback.
+create.title: Create
+create.customize: Customize
+create.framework: Framework
+create.style: Style
+create.baseColor: Base Color
+create.primaryColor: Primary Color
+create.radius: Radius
+create.iconLibrary: Icon Library
+create.option.default: Default
+create.randomize: Randomize configuration
+create.reset: Reset to defaults
+create.copyCommand: Copy Command
+create.copied: Copied
+create.dialog.title: Install registry preset
+create.dialog.description: Run the CLI command for your framework and apply optional theme overrides.
+create.dialog.close: Close dialog
+create.dialog.registryCommand: Registry install command
+create.dialog.themeCss: Theme overrides (src/akukui.css)
+create.dialog.themeCssHint: Paste after importing src/akukui.css to apply your selected tokens.
+create.dialog.themeCssDefault: Using the style defaults. Adjust base color, primary color, or radius to generate overrides.
+create.dialog.iconPackage: Icon library package
+create.dialog.presetJson: View preset JSON
+create.dialog.copy: Copy
+create.dialog.copyCss: Copy CSS
+effects.generate: Generate
+effects.intensity: Intensity
+effects.still: Still
+
+sidebar.demo.workspace: Workspace
+sidebar.demo.inbox: Inbox
+sidebar.demo.assigned: Assigned to me
+sidebar.demo.starred: Starred
+sidebar.demo.archive: Archive
+sidebar.demo.teams: Teams
+sidebar.demo.team: Support
+sidebar.demo.toggle: Toggle sidebar
+sidebar.demo.close: Close sidebar
+sidebar.demo.access: Workspace access
+sidebar.demo.accessDetail: Invite a new teammate
+sidebar.demo.report: Weekly report
+sidebar.demo.reportDetail: Export the latest activity
+sidebar.demo.sync: Calendar sync
+sidebar.demo.syncDetail: Reconnect the shared calendar
+sidebar.demo.password: Password reset
+sidebar.demo.passwordDetail: Account access restored
+
+home.title: UI components
+home.description: Install customizable UI components for React, Astro, and Svelte directly into your project.
+home.start: Get started

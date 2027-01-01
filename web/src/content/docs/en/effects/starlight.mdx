@@ -1,0 +1,17 @@
+---
+title: Starlight
+description: Layer twinkling stars over a button, progress bar or slider.
+---
+
+import StarlightExample from '../../../../components/docs/examples/StarlightExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Layer twinkling stars over a button, progress bar or slider.
+
+<StarlightExample />
+
+## Installation
+
+<ComponentInstall component="starlight" />
+
+Place `<Starlight />` inside a positioned container such as `relative`. The stars and glow follow `currentColor`, so light and dark surfaces both stay visible. Omit `effort` for the button effect. Set `effort` to `low`, `medium`, `high`, `xhigh` or `max` to change density, size and timing. Set `still` to keep only the background dust. Reduced motion uses opacity only. The effect imports `starlight.css` and works independently of any style preset.

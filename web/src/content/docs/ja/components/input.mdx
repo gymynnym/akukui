@@ -1,0 +1,25 @@
+---
+title: Input
+description: フォームで単一行のテキスト、メールアドレス、パスワード、ファイルを受け付けます。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+フォームで単一行のテキスト、メールアドレス、パスワード、ファイルを受け付けます。
+
+<ComponentExample component="input" />
+
+## インストール
+
+<ComponentInstall component="input" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+すべての入力欄に可視の `Label` またはアクセシブルな名前を関連付けてください。バリデーションエラーには `aria-invalid="true"` を、編集不可にする場合は `disabled` を指定します。
+
+## サイズ
+
+周囲のボタンの高さに合わせるには `size` に `sm`、`default`、`lg` を指定します。

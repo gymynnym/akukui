@@ -1,0 +1,43 @@
+{
+  "id": "glass",
+  "name": "Glass",
+  "description": "Translucent frosted surfaces, blue primary actions and subtle backdrop blur.",
+  "frameworks": ["react", "astro", "svelte"],
+  "components": [
+    "button",
+    "alert",
+    "badge",
+    "button-group",
+    "card",
+    "checkbox",
+    "input",
+    "input-group",
+    "kbd",
+    "label",
+    "progress",
+    "separator",
+    "skeleton",
+    "slider",
+    "switch",
+    "textarea",
+    "toggle",
+    "combobox",
+    "command",
+    "context-menu",
+    "dialog",
+    "dropdown-menu",
+    "hover-card",
+    "popover",
+    "select",
+    "sidebar",
+    "tabs",
+    "toggle-group",
+    "tooltip"
+  ],
+  "theme": {
+    "baseColors": ["neutral"],
+    "fonts": ["sans"],
+    "modes": ["light", "dark"]
+  },
+  "preview": "button"
+}

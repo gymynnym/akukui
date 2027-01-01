@@ -1,0 +1,17 @@
+---
+title: Context Menu
+description: Right-click the trigger to open the action list.
+---
+
+import ContextMenuExample from '../../../../components/docs/examples/ContextMenuExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Right-click the trigger to open the action list. React and Svelte call `onAction(value)`. Astro emits a bubbling `action` event with the value in `event.detail`.
+
+<ContextMenuExample />
+
+## Installation
+
+<ComponentInstall component="context-menu" />
+
+Import `src/akukui.css` once in your app entry or layout.

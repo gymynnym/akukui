@@ -1,0 +1,55 @@
+@keyframes aku-starlight-twinkle {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+    scale: 0.3;
+    rotate: -30deg;
+  }
+
+  10% {
+    opacity: 1;
+    scale: 1;
+    rotate: 15deg;
+  }
+}
+
+@keyframes aku-starlight-twinkle-fade {
+  0%,
+  20%,
+  100% {
+    opacity: 0;
+  }
+
+  10% {
+    opacity: 0.9;
+  }
+}
+
+@keyframes aku-starlight-sparkle {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+    scale: 0.2;
+    rotate: -45deg;
+  }
+
+  20% {
+    opacity: 1;
+    scale: 1.15;
+    rotate: 20deg;
+  }
+}
+
+@keyframes aku-starlight-sparkle-fade {
+  0%,
+  45%,
+  100% {
+    opacity: 0;
+  }
+
+  20% {
+    opacity: 0.9;
+  }
+}

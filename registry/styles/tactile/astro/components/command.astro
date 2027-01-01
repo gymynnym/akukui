@@ -1,0 +1,144 @@
+---
+type Props = {
+  label: string
+  items: readonly { value: string; label: string; shortcut?: string; disabled?: boolean }[]
+  placeholder?: string
+  empty?: string
+  class?: string
+}
+
+const { label, items, placeholder = label, empty = 'No results found.', class: className } = Astro.props
+const id = crypto.randomUUID()
+const base =
+  'box-border w-full min-w-0 overflow-hidden rounded-[var(--aku-radius-lg)] border border-[var(--aku-border)] text-[var(--aku-foreground)] font-[family-name:var(--aku-sans)] text-sm/5 focus-within:outline-2 focus-within:outline-offset-2 focus-within:outline-[var(--aku-ring)] bg-[var(--aku-popover)] shadow-[inset_0_1px_0_var(--aku-surface-highlight),0_2px_4px_-1px_var(--aku-surface-near),0_16px_32px_-10px_var(--aku-surface-far)]'
+const option =
+  'flex min-h-9 cursor-pointer select-none items-center gap-3 rounded-[var(--aku-radius-sm)] px-2 py-1.5 [&[hidden]]:hidden aria-disabled:pointer-events-none aria-disabled:opacity-50 aria-selected:bg-[var(--aku-accent)]'
+---
+
+<div data-akukui="tactile" data-slot="command" class:list={[base, className]}>
+  <div
+    data-slot="command-input-wrapper"
+    class="flex h-11 items-center gap-2 border-b border-[var(--aku-border)] px-3 shadow-[inset_0_1px_2px_var(--aku-well-shadow)]"
+  >
+    <svg
+      aria-hidden="true"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      stroke-width="2"
+      stroke-linecap="round"
+      class="size-4 shrink-0 text-[var(--aku-muted-foreground)]"
+    >
+      <circle cx="11" cy="11" r="7" />
+      <path d="m16 16 5 5" />
+    </svg>
+    <input
+      data-slot="command-input"
+      role="combobox"
+      aria-label={label}
+      aria-expanded="true"
+      aria-autocomplete="list"
+      aria-controls={id}
+      autocomplete="off"
+      placeholder={placeholder}
+      class="h-full min-w-0 flex-1 border-0 bg-transparent text-inherit [font:inherit] outline-none placeholder:text-[var(--aku-muted-foreground)]"
+    />
+  </div>
+  <div
+    data-slot="command-empty"
+    role="status"
+    hidden={items.length > 0}
+    class="py-6 text-center text-[var(--aku-muted-foreground)] empty:hidden"
+  >
+    {empty}
+  </div>
+  <div
+    data-slot="command-list"
+    role="listbox"
+    aria-label={label}
+    id={id}
+    class="max-h-72 scroll-py-1 overflow-y-auto overscroll-contain p-1 empty:hidden"
+  >
+    {items.map((item, index) => (
+      <div
+        data-slot="command-item"
+        data-value={item.value}
+        data-label={item.label}
+        id={id + '-' + index}
+        role="option"
+        aria-disabled={item.disabled}
+        aria-selected="false"
+        class={option}
+      >
+        <span class="min-w-0 wrap-anywhere">{item.label}</span>
+        {item.shortcut && (
+          <span
+            data-slot="command-shortcut"
+            class="ms-auto shrink-0 font-[family-name:var(--aku-mono)] text-xs text-[var(--aku-muted-foreground)]"
+          >
+            {item.shortcut}
+          </span>
+        )}
+      </div>
+    ))}
+  </div>
+</div>
+
+<script>
+  for (const root of document.querySelectorAll<HTMLElement>('[data-akukui="tactile"][data-slot="command"]')) {
+    const input = root.querySelector('input')!
+    const list = root.querySelector<HTMLElement>('[role=listbox]')!
+    const empty = root.querySelector<HTMLElement>('[role=status]')!
+    const items = Array.from(list.querySelectorAll<HTMLElement>('[role=option]'))
+    let enabled: HTMLElement[] = []
+    let active: HTMLElement | undefined
+
+    function highlight(item?: HTMLElement) {
+      if (active) active.ariaSelected = 'false'
+      active = item
+      if (item) {
+        item.ariaSelected = 'true'
+        input.setAttribute('aria-activedescendant', item.id)
+      } else input.removeAttribute('aria-activedescendant')
+    }
+
+    function filter() {
+      const query = input.value.trim().toLowerCase()
+      for (const item of items) item.hidden = !item.dataset.label!.toLowerCase().includes(query)
+      empty.hidden = items.some((item) => !item.hidden)
+      enabled = items.filter((item) => !item.hidden && item.ariaDisabled !== 'true')
+      list.scrollTop = 0
+      highlight(enabled[0])
+    }
+
+    function run(item: HTMLElement) {
+      root.dispatchEvent(new CustomEvent('action', { detail: item.dataset.value, bubbles: true }))
+    }
+
+    filter()
+    input.addEventListener('input', filter)
+    input.addEventListener('keydown', (event) => {
+      if (event.isComposing || !active) return
+      if (event.key === 'Enter') {
+        event.preventDefault()
+        run(active)
+      } else if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+        event.preventDefault()
+        const step = event.key === 'ArrowDown' ? 1 : -1
+        const next = enabled[(enabled.indexOf(active) + step + enabled.length) % enabled.length]
+        highlight(next)
+        next.scrollIntoView({ block: 'nearest' })
+      }
+    })
+    for (const item of items) {
+      if (item.ariaDisabled === 'true') continue
+      item.addEventListener('pointermove', () => highlight(item))
+      item.addEventListener('mousedown', (event) => event.preventDefault())
+      item.addEventListener('click', () => {
+        input.focus({ preventScroll: true })
+        highlight(item)
+        run(item)
+      })
+    }
+  }
+</script>

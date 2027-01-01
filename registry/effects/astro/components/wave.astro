@@ -1,0 +1,30 @@
+---
+import './wave.css'
+
+interface Props {
+  still?: boolean
+}
+---
+
+<akukui-wave class="contents">
+  <canvas data-slot="wave" aria-hidden="true" data-still={Astro.props.still || undefined}></canvas>
+</akukui-wave>
+
+<script>
+  import { startWave } from './wave-renderer'
+
+  class AkukuiWave extends HTMLElement {
+    stop?: () => void
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')!
+      this.stop = startWave(canvas, canvas.hasAttribute('data-still'))
+    }
+
+    disconnectedCallback() {
+      this.stop?.()
+    }
+  }
+
+  if (!customElements.get('akukui-wave')) customElements.define('akukui-wave', AkukuiWave)
+</script>

@@ -1,0 +1,23 @@
+---
+title: Textarea
+description: フォームで複数行のテキスト入力を受け付けます。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+フォームで複数行のテキスト入力を受け付けます。
+
+<ComponentExample component="textarea" />
+
+## インストール
+
+<ComponentInstall component="textarea" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`Label` と組み合わせて配置し、`rows` 属性で適切な初期の高さを指定します。バリデーションエラーには `aria-invalid="true"` を、編集不可にする場合は `disabled` を指定します。
+
+Svelte では `bind:value` による双方向バインディングに対応しています。

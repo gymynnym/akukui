@@ -1,0 +1,23 @@
+---
+title: Button Group
+description: 관련된 버튼을 가로 또는 세로로 이어진 컨트롤 묶음으로 배치합니다.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+관련된 버튼을 가로 또는 세로로 이어진 컨트롤 묶음으로 배치합니다.
+
+<ComponentExample component="button-group" />
+
+## 설치
+
+<ComponentInstall component="button-group" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+`ButtonGroup` 안에 `Button`을 배치하면 인접한 테두리가 겹쳐지고 바깥 모서리만 둥글게 이어집니다. `aria-label`이나 `aria-labelledby`로 그룹의 접근 가능한 이름을 제공합니다.
+
+세로로 쌓을 때는 `orientation="vertical"`을 지정합니다. `ButtonGroup` 안에 또 다른 `ButtonGroup`을 중첩하면 동작 묶음 사이에 간격을 확보하며, 정적 라벨 요소에는 `data-slot="button-group-text"`를 지정할 수 있습니다.

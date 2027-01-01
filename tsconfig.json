@@ -1,0 +1,5 @@
+{
+  "extends": "astro/tsconfigs/strict",
+  "compilerOptions": { "jsx": "react-jsx", "types": ["node", "astro/client", "svelte"] },
+  "include": ["registry/**/*", "tests/*.ts"]
+}

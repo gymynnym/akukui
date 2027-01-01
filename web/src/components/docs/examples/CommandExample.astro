@@ -1,0 +1,40 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['command'])
+const items = [
+  { value: 'new', label: 'New file', shortcut: '⌘N' },
+  { value: 'open', label: 'Open folder', shortcut: '⌘O' },
+  { value: 'save', label: 'Save file', shortcut: '⌘S', disabled: true },
+  { value: 'settings', label: 'Settings', shortcut: '⌘,' },
+]
+---
+
+<Example
+  component="command"
+  example="command"
+  markup={`<Command
+  label="Search commands"
+  items={${JSON.stringify(items, null, 2).replaceAll('\n', '\n  ')}}
+/>`}
+>
+  {sets.map(({ style: { id }, components: { command: Command } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <div data-command-example class="flex w-full max-w-sm flex-col gap-3">
+          <Command label="Search commands" items={items} />
+          <output class="min-h-5 text-center text-sm text-[var(--sl-color-gray-2)]"></output>
+        </div>
+      </div>
+    </div>
+  ))}
+</Example>
+
+<script>
+  for (const demo of document.querySelectorAll('[data-command-example]')) {
+    demo.addEventListener('action', (event) => {
+      demo.querySelector('output')!.value = (event as CustomEvent<string>).detail
+    })
+  }
+</script>

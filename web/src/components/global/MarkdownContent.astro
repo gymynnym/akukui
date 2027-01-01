@@ -1,0 +1,74 @@
+---
+import MarkdownContent from '@astrojs/starlight/components/MarkdownContent.astro'
+import { Copy, CopyCheck, X } from '@lucide/astro'
+import Button from '../../../../registry/styles/basic/astro/components/button.astro'
+import { messages } from '../../locales'
+
+const t = messages(Astro.locals.starlightRoute.locale)
+---
+
+<MarkdownContent>
+  <slot />
+</MarkdownContent>
+
+<template id="code-copy" data-copied={t('code.copied')} data-error={t('code.copyError')}>
+  <div
+    class="copy absolute top-2 right-2 in-[.framework-code]:-top-10 in-[.framework-code]:right-0"
+    data-pagefind-ignore
+  >
+    <Button
+      variant="outline"
+      size="icon-sm"
+      aria-label={t('code.copy')}
+      title={t('code.copy')}
+      class="active:scale-[0.97] motion-reduce:active:scale-100 data-[state=copied]:border-transparent data-[state=copied]:bg-[var(--aku-success)] data-[state=copied]:text-[var(--aku-success-foreground)] data-[state=error]:border-transparent data-[state=error]:bg-[var(--aku-destructive)] data-[state=error]:text-[var(--aku-destructive-foreground)] [@media(hover:hover)_and_(pointer:fine)]:enabled:data-[state=copied]:hover:bg-[color-mix(in_srgb,var(--aku-success)_90%,var(--aku-background))] [@media(hover:hover)_and_(pointer:fine)]:enabled:data-[state=error]:hover:bg-[color-mix(in_srgb,var(--aku-destructive)_90%,var(--aku-background))] [&[data-state]_[data-icon='copy']]:hidden [&:not([data-state='copied'])_[data-icon='copied']]:hidden [&:not([data-state='error'])_[data-icon='error']]:hidden"
+    >
+      <Copy size={15} data-icon="copy" />
+      <CopyCheck size={15} data-icon="copied" />
+      <X size={15} data-icon="error" />
+    </Button>
+    <span class="sr-only" role="status"></span>
+  </div>
+</template>
+
+<script>
+  import { copyTextToClipboard } from '../../clipboard'
+
+  const template = document.querySelector<HTMLTemplateElement>('#code-copy')!
+  const copiedText = template.dataset.copied ?? 'Code copied'
+  const errorText = template.dataset.error ?? 'Copy failed. Select and copy the code manually.'
+  for (const pre of document.querySelectorAll<HTMLPreElement>('.sl-markdown-content pre.astro-code')) {
+    const wrapper = document.createElement('div')
+    wrapper.className = 'code-block not-content relative min-w-0'
+    pre.replaceWith(wrapper)
+    wrapper.append(pre, template.content.cloneNode(true))
+    const button = wrapper.querySelector('button')!
+    const status = wrapper.querySelector('[role="status"]')!
+    const defaultLabel = button.getAttribute('aria-label') ?? ''
+    let timer: number
+    button.addEventListener('click', async () => {
+      window.clearTimeout(timer)
+      const copied = await copyTextToClipboard(pre.textContent ?? '', wrapper)
+      if (copied) {
+        button.dataset.state = 'copied'
+        button.dataset.variant = 'success'
+        button.setAttribute('aria-label', copiedText)
+        button.title = copiedText
+        status.textContent = copiedText
+      } else {
+        button.dataset.state = 'error'
+        button.dataset.variant = 'destructive'
+        button.setAttribute('aria-label', errorText)
+        button.title = errorText
+        status.textContent = errorText
+      }
+      timer = window.setTimeout(() => {
+        delete button.dataset.state
+        button.dataset.variant = 'outline'
+        button.setAttribute('aria-label', defaultLabel)
+        button.title = defaultLabel
+        status.textContent = ''
+      }, 2000)
+    })
+  }
+</script>

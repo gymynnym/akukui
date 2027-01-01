@@ -1,0 +1,21 @@
+---
+title: Wave
+description: akukui 홈 화면처럼 작은 점들이 파도를 이루며 움직이는 배경을 표시합니다.
+---
+
+import WaveExample from '../../../../components/docs/examples/WaveExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+akukui 홈 화면처럼 작은 점들이 파도를 이루며 움직이는 배경을 표시합니다.
+
+<WaveExample />
+
+## 설치
+
+<ComponentInstall component="wave" />
+
+높이가 있는 부모 요소에 `relative isolate`를 적용하고 그 안에 `<Wave />`를 배치합니다. 파도는 부모의 글자 색상을 따르며 링크나 버튼의 클릭을 가로채지 않습니다.
+
+`<Wave still />`을 지정하거나 시스템에서 동작 줄이기를 활성화하면 파도가 정지합니다. 화면 밖으로 스크롤하거나 다른 탭으로 전환하면 애니메이션이 일시 정지됩니다.
+
+설치 명령은 컴포넌트와 함께 `wave.css`, `wave-renderer.ts`를 설치합니다. 별도의 스타일 프리셋은 필요하지 않습니다.

@@ -1,0 +1,53 @@
+{
+  "name": "akukui",
+  "private": true,
+  "type": "module",
+  "packageManager": "pnpm@12.30.1",
+  "scripts": {
+    "format:write": "oxfmt --write .",
+    "format:check": "oxfmt --check .",
+    "web:dev": "astro dev --root web",
+    "web:lint": "oxlint --deny-warnings web",
+    "web:typecheck": "astro check --root web",
+    "web:build": "astro build --root web",
+    "registry:lint": "oxlint --deny-warnings registry tests",
+    "registry:ts:typecheck": "tsc --noEmit",
+    "registry:svelte:typecheck": "svelte-check --workspace registry --tsconfig ../tsconfig.json --fail-on-warnings",
+    "registry:test": "node --test tests/*.test.ts"
+  },
+  "dependencies": {
+    "@astrojs/react": "^7.1.11",
+    "@astrojs/starlight": "^0.43.4",
+    "@astrojs/svelte": "^9.1.7",
+    "@base-ui/react": "^1.10.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "@fontsource/ibm-plex-mono": "^6.0.2",
+    "@lucide/astro": "^1.96.0",
+    "@tailwindcss/vite": "^4.3.5",
+    "astro": "^7.5.4",
+    "cmdk": "^1.1.1",
+    "cn": "0.5.2",
+    "lucide-react": "^1.96.0",
+    "lucide-static": "^1.96.0",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "svelte": "^5.63.0",
+    "tailwindcss": "^4.3.5",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@astrojs/check": "^0.9.12",
+    "@sveltejs/vite-plugin-svelte": "^7.4.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "oxfmt": "^0.85.0",
+    "oxlint": "^1.100.0",
+    "shadcn": "^4.24.1",
+    "shadcn-svelte": "^1.8.2",
+    "svelte-check": "^4.8.2",
+    "typescript": "^6.0.3",
+    "vite": "^8.4.6",
+    "wrangler": "4.177.0"
+  }
+}

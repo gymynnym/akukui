@@ -1,0 +1,57 @@
+name: Set up akukui
+description: Install the locked tools and dependencies for a workflow task
+inputs:
+  task:
+    description: CI or deployment task
+    required: true
+
+runs:
+  using: composite
+  steps:
+    - uses: jdx/mise-action@ea69a564b0fc6275e517b0f8e00bb1c5cb3cbedd # v5.6.1
+      with:
+        install: false
+        cache: ${{ inputs.task != 'deploy' }}
+        cache_key_prefix: mise-${{ hashFiles('mise.toml', 'mise.lock') }}
+
+    - name: Install locked tools
+      shell: bash
+      run: mise install --locked
+
+    - name: Locate the pnpm store
+      if: inputs.task != 'deploy' && inputs.task != 'repo:secret:check'
+      id: pnpm
+      shell: bash
+      run: echo "store=$(mise exec -- pnpm store path)" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      if: steps.pnpm.outcome == 'success'
+      with:
+        path: ${{ steps.pnpm.outputs.store }}
+        key: pnpm-${{ runner.os }}-${{ runner.arch }}-${{ hashFiles('mise.lock', 'pnpm-lock.yaml', 'pnpm-workspace.yaml') }}
+
+    - name: Install locked packages
+      if: inputs.task != 'repo:secret:check'
+      shell: bash
+      run: mise exec -- pnpm install --frozen-lockfile
+
+    - name: Locate Go caches
+      if: inputs.task == 'lint' || inputs.task == 'test' || inputs.task == 'audit'
+      id: go
+      shell: bash
+      run: |
+        echo "modules=$(mise exec -- go env GOMODCACHE)" >> "$GITHUB_OUTPUT"
+        echo "build=$(mise exec -- go env GOCACHE)" >> "$GITHUB_OUTPUT"
+
+    - uses: actions/cache@0057852bfaa89a56745cba8c7296529d2fc39830 # v4.3.0
+      if: steps.go.outcome == 'success'
+      with:
+        path: |
+          ${{ steps.go.outputs.modules }}
+          ${{ steps.go.outputs.build }}
+        key: go-${{ runner.os }}-${{ runner.arch }}-${{ inputs.task }}-${{ hashFiles('mise.lock', 'scripts/*/go.mod', 'scripts/*/go.sum') }}
+
+    - name: Download Go modules
+      if: steps.go.outcome == 'success'
+      shell: bash
+      run: mise exec -- go -C scripts/hooks mod download

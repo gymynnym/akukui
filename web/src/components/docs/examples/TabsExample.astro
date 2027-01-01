@@ -1,0 +1,26 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['tabs'])
+---
+
+<Example
+  component="tabs"
+  example="tabs"
+  markup={`<Tabs label="Settings" items={[{ value: "account", label: "Account", content: "Edit your profile." }, { value: "alerts", label: "Notifications", content: "Choose when to receive updates." }]} />`}
+>
+  {sets.map(({ style: { id }, components: { tabs: Tabs } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <Tabs
+          label="Settings"
+          items={[
+            { value: 'account', label: 'Account', content: 'Edit your profile.' },
+            { value: 'alerts', label: 'Notifications', content: 'Choose when to receive updates.' },
+          ]}
+        />
+      </div>
+    </div>
+  ))}
+</Example>

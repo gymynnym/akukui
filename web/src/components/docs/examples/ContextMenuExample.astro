@@ -1,0 +1,26 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['context-menu'])
+---
+
+<Example
+  component="context-menu"
+  example="context-menu"
+  markup={`<ContextMenu label="Right-click here" items={[{ value: "copy", label: "Copy" }, { value: "delete", label: "Delete", destructive: true }]} />`}
+>
+  {sets.map(({ style: { id }, components: { 'context-menu': ContextMenu } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <ContextMenu
+          label="Right-click here"
+          items={[
+            { value: 'copy', label: 'Copy' },
+            { value: 'delete', label: 'Delete', destructive: true },
+          ]}
+        />
+      </div>
+    </div>
+  ))}
+</Example>

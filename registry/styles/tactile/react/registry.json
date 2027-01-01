@@ -1,0 +1,412 @@
+{
+  "name": "akukui",
+  "homepage": "https://ui.akuk.in",
+  "items": [
+    {
+      "name": "button",
+      "title": "Button",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/button.tsx",
+          "type": "registry:file",
+          "target": "@ui/button.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/alert.tsx",
+          "type": "registry:file",
+          "target": "@ui/alert.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/badge.tsx",
+          "type": "registry:file",
+          "target": "@ui/badge.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/button-group.tsx",
+          "type": "registry:file",
+          "target": "@ui/button-group.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/card.tsx",
+          "type": "registry:file",
+          "target": "@ui/card.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/checkbox.tsx",
+          "type": "registry:file",
+          "target": "@ui/checkbox.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/input.tsx",
+          "type": "registry:file",
+          "target": "@ui/input.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/input-group.tsx",
+          "type": "registry:file",
+          "target": "@ui/input-group.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/kbd.tsx",
+          "type": "registry:file",
+          "target": "@ui/kbd.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/label.tsx",
+          "type": "registry:file",
+          "target": "@ui/label.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/progress.tsx",
+          "type": "registry:file",
+          "target": "@ui/progress.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/separator.tsx",
+          "type": "registry:file",
+          "target": "@ui/separator.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/skeleton.tsx",
+          "type": "registry:file",
+          "target": "@ui/skeleton.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/slider.tsx",
+          "type": "registry:file",
+          "target": "@ui/slider.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/switch.tsx",
+          "type": "registry:file",
+          "target": "@ui/switch.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/textarea.tsx",
+          "type": "registry:file",
+          "target": "@ui/textarea.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/toggle.tsx",
+          "type": "registry:file",
+          "target": "@ui/toggle.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/combobox.tsx",
+          "type": "registry:file",
+          "target": "@ui/combobox.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/command.tsx",
+          "type": "registry:file",
+          "target": "@ui/command.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/context-menu.tsx",
+          "type": "registry:file",
+          "target": "@ui/context-menu.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/dialog.tsx",
+          "type": "registry:file",
+          "target": "@ui/dialog.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/dropdown-menu.tsx",
+          "type": "registry:file",
+          "target": "@ui/dropdown-menu.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/hover-card.tsx",
+          "type": "registry:file",
+          "target": "@ui/hover-card.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/popover.tsx",
+          "type": "registry:file",
+          "target": "@ui/popover.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/select.tsx",
+          "type": "registry:file",
+          "target": "@ui/select.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/sidebar.tsx",
+          "type": "registry:file",
+          "target": "@ui/sidebar.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/tabs.tsx",
+          "type": "registry:file",
+          "target": "@ui/tabs.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/toggle-group.tsx",
+          "type": "registry:file",
+          "target": "@ui/toggle-group.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "type": "registry:ui",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/tooltip.tsx",
+          "type": "registry:file",
+          "target": "@ui/tooltip.tsx"
+        }
+      ],
+      "dependencies": ["@base-ui/react"]
+    }
+  ]
+}

@@ -1,0 +1,34 @@
+---
+title: Installation
+description: Install component source files into a React, Astro or Svelte project.
+---
+
+import InstallCommand from '../../../components/docs/InstallCommand.astro'
+import { styles } from '../../../components/docs/styles'
+
+Install the components you need directly into your project.
+
+## Set up the project
+
+Start with TypeScript and Tailwind CSS v4. Initialize the CLI for your framework if your project has no `components.json` yet.
+
+<InstallCommand frameworks={styles[0].frameworks} args="init" framed />
+
+Check the UI alias in `components.json`. The CLI installs component files in that directory.
+
+## Add a component
+
+Open a component page and copy the install command for your framework. Each style provides independent source files for its components, and React items declare their required runtime dependencies automatically.
+
+For a complete style preset and token customization, open **create** and copy the CLI install command for your project.
+
+## Import the theme
+
+The component installs its theme at `src/akukui.css`. Import it from your global stylesheet, adjusting the path relative to that file.
+
+```css
+@import 'tailwindcss';
+@import './akukui.css';
+```
+
+Review changes before switching styles. All styles install files at the same paths.

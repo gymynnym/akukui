@@ -1,0 +1,25 @@
+---
+title: Input
+description: 폼에서 한 줄 텍스트, 이메일, 비밀번호 또는 파일을 입력받습니다.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+폼에서 한 줄 텍스트, 이메일, 비밀번호 또는 파일을 입력받습니다.
+
+<ComponentExample component="input" />
+
+## 설치
+
+<ComponentInstall component="input" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+모든 입력 필드에는 보이는 `Label`이나 접근 가능한 이름을 연결합니다. 유효성 오류를 알릴 때는 `aria-invalid="true"`를, 편집을 막을 때는 `disabled`를 지정합니다.
+
+## 크기
+
+주변 버튼 크기와 맞추기 위해 `size`에 `sm`, `default`, `lg`를 지정합니다.

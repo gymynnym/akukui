@@ -1,0 +1,77 @@
+@custom-variant dark {
+  &:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *) {
+    @slot;
+  }
+  @media (prefers-color-scheme: dark) {
+    &:not(:where(.light, .light *, [data-theme='light'], [data-theme='light'] *)) {
+      @slot;
+    }
+  }
+}
+
+@theme inline {
+  --color-background: var(--aku-background, var(--background));
+  --color-foreground: var(--aku-foreground, var(--foreground));
+  --color-card: var(--aku-card, var(--card));
+  --color-card-foreground: var(--aku-card-foreground, var(--card-foreground));
+  --color-popover: var(--aku-popover, var(--popover));
+  --color-popover-foreground: var(--aku-popover-foreground, var(--popover-foreground));
+  --color-primary: var(--aku-primary, var(--primary));
+  --color-primary-foreground: var(--aku-primary-foreground, var(--primary-foreground));
+  --color-secondary: var(--aku-secondary, var(--secondary));
+  --color-secondary-foreground: var(--aku-secondary-foreground, var(--secondary-foreground));
+  --color-muted: var(--aku-muted, var(--muted));
+  --color-muted-foreground: var(--aku-muted-foreground, var(--muted-foreground));
+  --color-accent: var(--aku-accent, var(--accent));
+  --color-accent-foreground: var(--aku-accent-foreground, var(--accent-foreground));
+  --color-destructive: var(--aku-destructive, var(--destructive));
+  --color-border: var(--aku-border, var(--border));
+  --color-input: var(--aku-input, var(--input));
+  --color-ring: var(--aku-ring, var(--ring));
+}
+
+[data-akukui='glass'] {
+  --aku-background: light-dark(oklch(1 0 0), oklch(0.145 0 0));
+  --aku-foreground: light-dark(oklch(0.145 0 0), oklch(0.985 0 0));
+  --aku-card: light-dark(oklch(1 0 0), oklch(0.205 0 0));
+  --aku-card-foreground: var(--aku-foreground);
+  --aku-popover: var(--aku-card);
+  --aku-popover-foreground: var(--aku-foreground);
+  --aku-primary: #4798e9;
+  --aku-primary-foreground: #ffffff;
+  --aku-secondary: light-dark(oklch(0.97 0 0), oklch(0.269 0 0));
+  --aku-secondary-foreground: light-dark(oklch(0.205 0 0), oklch(0.985 0 0));
+  --aku-muted: var(--aku-secondary);
+  --aku-muted-foreground: light-dark(oklch(0.556 0 0), oklch(0.708 0 0));
+  --aku-accent: var(--aku-secondary);
+  --aku-accent-foreground: var(--aku-secondary-foreground);
+  --aku-destructive: light-dark(oklch(0.577 0.245 27.325), oklch(0.704 0.191 22.216));
+  --aku-border: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 10%));
+  --aku-input: light-dark(oklch(0.922 0 0), oklch(1 0 0 / 15%));
+  --aku-ring: light-dark(oklch(0.708 0 0), oklch(0.556 0 0));
+  --aku-success: light-dark(oklch(0.48 0.12 155), oklch(0.78 0.14 155));
+  --aku-success-foreground: light-dark(white, oklch(0.145 0 0));
+  --aku-radius-lg: 0.625rem;
+  --aku-radius-sm: calc(var(--aku-radius-lg) - 4px);
+  --aku-radius-md: calc(var(--aku-radius-lg) - 2px);
+  --aku-radius-xl: calc(var(--aku-radius-lg) + 4px);
+  --radius-sm: var(--aku-radius-sm);
+  --radius-md: var(--aku-radius-md);
+  --radius-lg: var(--aku-radius-lg);
+  --radius-xl: var(--aku-radius-xl);
+}
+
+@layer base {
+  [data-akukui='glass'] {
+    font-family: var(--aku-sans);
+    color: var(--aku-foreground);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  [data-akukui='glass'],
+  [data-akukui='glass'] * {
+    border-color: var(--aku-border);
+    outline-color: color-mix(in oklab, var(--aku-ring) 50%, transparent);
+  }
+}

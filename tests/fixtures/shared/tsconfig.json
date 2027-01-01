@@ -1,0 +1,10 @@
+{
+  "compilerOptions": {
+    "paths": { "@/*": ["./src/*"], "$lib/*": ["./src/lib/*"], "$lib": ["./src/lib"] },
+    "jsx": "react-jsx",
+    "module": "ESNext",
+    "moduleResolution": "bundler",
+    "strict": true,
+    "skipLibCheck": true
+  }
+}

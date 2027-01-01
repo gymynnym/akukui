@@ -1,0 +1,28 @@
+---
+import { Languages } from '@lucide/astro'
+---
+
+<aside class="fallback-notice not-content" role="note">
+  <Languages size={16} />
+  <span>{Astro.locals.t('i18n.untranslatedContent')}</span>
+</aside>
+
+<style>
+  .fallback-notice {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    margin-bottom: 1.25rem;
+    padding: 0.75rem 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.625rem;
+    background: var(--sl-color-gray-6);
+    color: var(--sl-color-gray-2);
+    font-size: 0.875rem;
+    line-height: 1.5;
+  }
+  .fallback-notice :global(svg) {
+    flex-shrink: 0;
+    color: var(--sl-color-gray-3);
+  }
+</style>

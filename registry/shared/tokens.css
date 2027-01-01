@@ -1,0 +1,31 @@
+:where([data-akukui]) {
+  --aku-background: light-dark(#fff, #16181b);
+  --aku-foreground: light-dark(#141619, #f5f7fa);
+  --aku-primary: var(--aku-foreground);
+  --aku-primary-foreground: var(--aku-background);
+  --aku-muted: light-dark(#eef2f6, #30343a);
+  --aku-muted-foreground: light-dark(#526172, #c2ccd8);
+  --aku-border: light-dark(#8995a4, #758397);
+  --aku-destructive: light-dark(#b72a32, #ff9999);
+  --aku-destructive-foreground: light-dark(#fff, #380609);
+  --aku-ring: light-dark(#1262b3, #83c4ff);
+  --aku-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+  --aku-mono: 'IBM Plex Mono', ui-monospace, monospace;
+  --aku-heading: 1.5rem;
+  --aku-body: 1rem;
+  --aku-radius-sm: 0.375rem;
+  --aku-radius-md: 0.625rem;
+  --aku-radius-lg: 1rem;
+  --aku-shadow: 0 1px 2px #1016221a;
+  --aku-space: 0.25rem;
+  --aku-transition: 140ms ease-out;
+  color-scheme: light dark;
+}
+
+:where(.dark, [data-theme='dark']) [data-akukui] {
+  color-scheme: dark;
+}
+
+:where(.light, [data-theme='light']) [data-akukui] {
+  color-scheme: light;
+}

@@ -1,0 +1,23 @@
+---
+title: Switch
+description: 설정의 켜짐과 꺼짐 상태를 즉시 전환합니다.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+설정의 켜짐과 꺼짐 상태를 즉시 전환합니다.
+
+<ComponentExample component="switch" />
+
+## 설치
+
+<ComponentInstall component="switch" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+`id`와 `for`(React에서는 `htmlFor`) 속성을 맞춰 `Label`과 연결합니다. 좁은 툴바나 밀도 높은 설정 행에서는 `size="sm"`을 지정합니다.
+
+React는 Base UI Switch를 감싸며 `checked`, `defaultChecked`, `onCheckedChange`를 지원합니다. Astro와 Svelte는 `role="switch"`를 가진 네이티브 체크박스 입력 요소를 렌더링하며 Svelte에서는 `bind:checked`를 지원합니다.

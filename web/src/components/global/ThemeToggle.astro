@@ -1,0 +1,65 @@
+---
+import { Moon, Sun } from '@lucide/astro'
+import { messages } from '../../locales'
+
+const t = messages(Astro.locals.starlightRoute.locale)
+---
+
+<button
+  type="button"
+  data-theme-toggle
+  aria-label={t('theme.darkMode')}
+  aria-pressed="false"
+  class="relative grid size-[var(--sl-menu-button-size)] cursor-pointer place-items-center rounded-[0.625rem] border border-transparent bg-transparent p-0 text-[var(--sl-color-gray-2)] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sl-color-white)] active:bg-[var(--sl-color-gray-6)] motion-safe:transition-colors motion-safe:duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_srgb,var(--sl-color-white)_7%,var(--sl-color-bg))] max-[49.999rem]:after:absolute max-[49.999rem]:after:-inset-[5px] max-[49.999rem]:after:rounded-[inherit] max-[49.999rem]:after:content-['']"
+>
+  <Sun size={16} stroke-width={1.8} class="sun" />
+  <Moon size={16} stroke-width={1.8} class="moon" />
+</button>
+
+<script>
+  const toggle = document.querySelector<HTMLButtonElement>('[data-theme-toggle]')!
+  const root = document.documentElement
+  const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)')
+  const syncToggle = () => toggle.setAttribute('aria-pressed', String(root.dataset.theme === 'dark'))
+  syncToggle()
+  let desiredTheme = root.dataset.theme ?? 'light'
+  toggle.addEventListener('click', (event) => {
+    desiredTheme = desiredTheme === 'dark' ? 'light' : 'dark'
+    const applyTheme = () => {
+      root.dataset.theme = desiredTheme
+      syncToggle()
+    }
+    if (event.detail && !reducedMotion.matches && document.startViewTransition) {
+      document.startViewTransition(applyTheme)
+    } else {
+      applyTheme()
+    }
+    try {
+      localStorage.setItem('starlight-theme', desiredTheme)
+    } catch {
+      return
+    }
+  })
+</script>
+
+<style>
+  button {
+    display: grid;
+    place-items: center;
+  }
+  button :global(svg) {
+    grid-area: 1/1;
+  }
+  :global([data-theme='light']) button :global(.moon),
+  :global([data-theme='dark']) button :global(.sun) {
+    opacity: 0;
+    transform: scale(0.9);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button:not(:focus-visible) :global(svg) {
+      transition:
+        opacity 120ms ease,
+        transform 150ms var(--ease-out);
+    }
+  }
+</style>

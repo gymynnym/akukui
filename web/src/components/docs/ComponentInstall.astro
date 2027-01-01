@@ -1,0 +1,132 @@
+---
+import { readFileSync } from 'node:fs'
+import { ChevronRight } from '@lucide/astro'
+import { Code } from 'astro:components'
+import { messages } from '../../locales'
+import { supportedStyles } from '../../style-support'
+import { codeThemes } from '../../styles/code-themes'
+import InstallCommand from './InstallCommand.astro'
+import { effects, labels, type Framework } from './styles'
+
+interface Props {
+  component: string
+}
+
+const { component } = Astro.props
+const effect = effects.components.includes(component)
+const t = messages(Astro.locals.starlightRoute.locale)
+const supported = effect ? [effects] : supportedStyles(component)
+const sources = import.meta.glob<string>(
+  ['../../../../registry/effects/*/components/*.*', '../../../../registry/styles/*/*/components/*.*'],
+  { query: '?raw', import: 'default', eager: true },
+)
+const sharedSources = import.meta.glob<string>('../../../../registry/effects/*.{css,ts}', {
+  query: '?raw',
+  import: 'default',
+  eager: true,
+})
+const effectFiles = effect
+  ? Object.entries(sharedSources).filter(
+      ([path]) => path.endsWith(`/${component}.css`) || path.endsWith(`/${component}-renderer.ts`),
+    )
+  : []
+const extensions = { react: 'tsx', astro: 'astro', svelte: 'svelte' } as const
+
+function componentSource(id: string, framework: Framework) {
+  const directory = effect ? 'effects' : `styles/${id}`
+  const path = `../../../../registry/${directory}/${framework}/components/${component}.${extensions[framework]}`
+  const source = sources[path]
+  if (source !== undefined) return source
+  if (import.meta.env.DEV) return readFileSync(new URL(path, import.meta.url), 'utf8')
+  throw new Error(`Missing registry source: ${path}`)
+}
+---
+
+{supported.map(({ id, frameworks }) => (
+  <div data-preview-style={id} class="installation not-content" data-pagefind-ignore>
+    <InstallCommand
+      frameworks={frameworks}
+      args={(key) => `add ${new URL('/r/' + key + '/' + id + '/' + component + '.json', Astro.site)}`}
+    />
+    <details>
+      <summary>
+        <ChevronRight size={16} /> {t('install.source')}
+      </summary>
+      <div class="source">
+        {frameworks.map((framework) => (
+          <div data-source-framework={labels[framework]}>
+            <Code code={componentSource(id, framework)} lang={extensions[framework]} themes={codeThemes} />
+          </div>
+        ))}
+        {effectFiles.map(([path, code]) => (
+          <Fragment>
+            <code>{path.split('/').pop()}</code>
+            <Code code={code} lang={path.endsWith('.ts') ? 'ts' : 'css'} themes={codeThemes} />
+          </Fragment>
+        ))}
+      </div>
+    </details>
+  </div>
+))}
+<style>
+  .installation {
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.75rem;
+    overflow: hidden;
+    margin-top: 1rem;
+  }
+  .source {
+    padding: 0 0.75rem 0.75rem;
+  }
+  .installation:has(
+      :global(
+        [data-sync-key='framework'] > .tablist-wrapper [role='tab'][value='React'][aria-selected='true']
+      )
+    )
+    [data-source-framework]:not([data-source-framework='React']),
+  .installation:has(
+      :global(
+        [data-sync-key='framework'] > .tablist-wrapper [role='tab'][value='Astro'][aria-selected='true']
+      )
+    )
+    [data-source-framework]:not([data-source-framework='Astro']),
+  .installation:has(
+      :global(
+        [data-sync-key='framework'] > .tablist-wrapper [role='tab'][value='Svelte'][aria-selected='true']
+      )
+    )
+    [data-source-framework]:not([data-source-framework='Svelte']) {
+    display: none;
+  }
+  summary::-webkit-details-marker {
+    display: none;
+  }
+  summary :global(svg) {
+    transition: transform 180ms var(--ease-out);
+  }
+  details[open] summary :global(svg) {
+    transform: rotate(90deg);
+  }
+  summary {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    list-style: none;
+    font-size: 0.875rem;
+    padding: 0.75rem 1rem;
+    border-top: 1px solid var(--sl-color-hairline);
+    cursor: pointer;
+    transition: background-color 150ms ease;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    summary:hover {
+      background: var(--sl-color-gray-7);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    summary,
+    summary :global(svg) {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+title: Switch
+description: 設定のオンとオフを即座に切り替えます。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+設定のオンとオフを即座に切り替えます。
+
+<ComponentExample component="switch" />
+
+## インストール
+
+<ComponentInstall component="switch" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`id` と `for`（React では `htmlFor`）属性を一致させて `Label` と関連付けます。狭いツールバーや高密度な設定行では `size="sm"` を指定します。
+
+React は Base UI Switch をラップし、`checked`、`defaultChecked`、`onCheckedChange` に対応します。Astro と Svelte は `role="switch"` を持つネイティブのチェックボックス入力を描画し、Svelte では `bind:checked` を利用できます。

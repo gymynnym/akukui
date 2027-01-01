@@ -1,0 +1,23 @@
+---
+title: Progress
+description: Show the completion status of a long-running task.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Show the completion status of a long-running task.
+
+<ComponentExample component="progress" />
+
+## Installation
+
+<ComponentInstall component="progress" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Pass a numeric `value` between `min` (`0`) and `max` (`100`). Pass `value={null}` for an indeterminate bar when the total duration is unknown.
+
+Always provide an accessible name with `aria-label` or `aria-labelledby`.

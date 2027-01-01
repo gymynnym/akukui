@@ -1,0 +1,21 @@
+---
+title: Command
+description: 명령 이름을 입력해 목록을 필터링합니다. 방향키로 명령을 선택하고 Enter 키로 실행합니다. 비활성 명령은 목록에 표시되며 실행할 수 없습니다.
+---
+
+import CommandExample from '../../../../components/docs/examples/CommandExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+명령 이름을 입력해 목록을 필터링합니다. 방향키로 명령을 선택하고 Enter 키로 실행합니다. 비활성 명령은 목록에 표시되며 실행할 수 없습니다.
+
+<CommandExample />
+
+각 항목에 고유한 `value`와 표시할 이름인 `label`을 지정합니다. `shortcut`은 단축키 안내를 표시합니다. 실제 단축키 동작은 앱에 등록합니다.
+
+React와 Svelte는 `onAction`에 선택한 값을 전달합니다. Astro에서는 Command에서 발생해 상위 요소로 전파되는 `action` 이벤트의 `event.detail`로 값을 확인합니다. 검색 결과가 없을 때 표시할 문구는 `empty`로 지정합니다.
+
+## 설치
+
+<ComponentInstall component="command" />
+
+앱 진입점이나 레이아웃에서 `src/akukui.css`를 한 번 불러옵니다.

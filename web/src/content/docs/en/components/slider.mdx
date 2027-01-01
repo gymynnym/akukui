@@ -1,0 +1,23 @@
+---
+title: Slider
+description: Select a numeric value or range along a track.
+---
+
+import SliderExample from '../../../../components/docs/examples/SliderExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Select a numeric value or range along a track.
+
+<SliderExample />
+
+## Installation
+
+<ComponentInstall component="slider" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Always provide an accessible name via `aria-label` or `aria-labelledby`.
+
+React wraps Base UI Slider and supports single values or multi-thumb ranges (`defaultValue={[25, 75]}`). Astro and Svelte render a native range input, and Svelte supports `bind:value`.

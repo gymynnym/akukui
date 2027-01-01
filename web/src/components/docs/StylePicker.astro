@@ -1,0 +1,222 @@
+---
+import { messages } from '../../locales'
+import { supportedStyles } from '../../style-support'
+import { styles } from './styles'
+
+interface Props {
+  component: string
+}
+
+const supported = supportedStyles(Astro.props.component)
+const t = messages(Astro.locals.starlightRoute.locale)
+const visibilityRules = supported
+  .map(
+    ({ id }) =>
+      `body:has([data-style-picker] input[value="${id}"]:checked) [data-preview-style]:not([data-preview-style="${id}"]) { display: none; }`,
+  )
+  .join('\n')
+---
+
+<style is:inline set:html={visibilityRules} />
+<div class="not-content picker" data-style-picker role="radiogroup" aria-label={t('style.pickerLabel')}>
+  {styles.map(({ id, name, Button }) => {
+    const disabled = !supported.some((style) => style.id === id)
+    return (
+      <div class="option" title={disabled ? t('style.unavailable') : undefined}>
+        <input
+          type="radio"
+          name="component-style"
+          autocomplete="off"
+          value={id}
+          aria-label={name}
+          disabled={disabled}
+          checked={id === supported[0].id}
+        />
+        <Button inert aria-hidden="true" size="sm" variant="outline" disabled={disabled}>
+          {name}
+        </Button>
+        {!disabled && (
+          <Button inert aria-hidden="true" size="sm">
+            {name}
+          </Button>
+        )}
+      </div>
+    )
+  })}
+</div>
+
+<script is:inline>
+  ;(() => {
+    const picker = document.querySelector('[data-style-picker]')
+    const key = 'akukui-component-style'
+    function restore() {
+      try {
+        const saved = localStorage.getItem(key)
+        const option = [...picker.querySelectorAll('input:enabled')].find((input) => input.value === saved)
+        if (option) option.checked = true
+      } catch {
+        return
+      }
+    }
+    restore()
+    window.addEventListener('pageshow', (event) => {
+      if (event.persisted) restore()
+    })
+    picker.addEventListener('change', (event) => {
+      try {
+        localStorage.setItem(key, event.target.value)
+      } catch {
+        return
+      }
+    })
+  })()
+</script>
+
+<style>
+  .picker {
+    display: inline-flex;
+    gap: 0.375rem;
+    margin-top: 1.25rem;
+  }
+  .option {
+    position: relative;
+    display: grid;
+  }
+  .option :global(button[data-slot='button'][data-size='sm']) {
+    grid-area: 1 / 1;
+    box-sizing: border-box;
+    height: 1.875rem;
+    min-height: 0;
+    padding: 0 0.75rem;
+    border-style: solid;
+    font: 500 0.8125rem/1.125rem var(--aku-sans);
+  }
+  input:checked
+    ~ :global(button:not([data-akukui='glass']):not([data-akukui='tactile'])[data-variant='outline']),
+  input:not(:checked)
+    ~ :global(button:not([data-akukui='glass']):not([data-akukui='tactile'])[data-variant='default']) {
+    visibility: hidden;
+  }
+  .option :global(button[data-akukui='glass'][data-slot='button']) {
+    transition:
+      opacity 200ms cubic-bezier(0.22, 1.35, 0.4, 1),
+      scale 240ms cubic-bezier(0.22, 1.35, 0.4, 1),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease,
+      box-shadow 150ms ease,
+      backdrop-filter 150ms ease;
+  }
+  input:checked ~ :global(button[data-akukui='glass'][data-variant='outline']),
+  input:not(:checked) ~ :global(button[data-akukui='glass'][data-variant='default']) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  input:not(:checked) ~ :global(button[data-akukui='glass'][data-variant='default']) {
+    scale: 0.96;
+  }
+  input:checked ~ :global(button[data-akukui='glass'][data-variant='default']) {
+    opacity: 1;
+    scale: 1;
+  }
+  .option :global(button[data-akukui='tactile'][data-slot='button']) {
+    transition:
+      opacity 150ms ease,
+      scale 280ms var(--aku-press-spring),
+      translate 280ms var(--aku-press-spring),
+      box-shadow 200ms var(--aku-ease-out),
+      filter 200ms var(--aku-ease-out),
+      background-color 150ms ease,
+      border-color 150ms ease,
+      color 150ms ease;
+  }
+  input:checked ~ :global(button[data-akukui='tactile'][data-variant='outline']),
+  input:not(:checked) ~ :global(button[data-akukui='tactile'][data-variant='default']) {
+    opacity: 0;
+    pointer-events: none;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    input:not(:disabled):hover ~ :global(button[data-akukui='glass'][data-variant='default']) {
+      background-color: color-mix(in oklab, var(--aku-primary) 85%, transparent);
+      backdrop-filter: blur(var(--blur-xs));
+    }
+    :global(:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *))
+      input:not(:disabled):hover
+      ~ :global(button[data-akukui='glass'][data-variant='default']) {
+      background-color: color-mix(in oklab, var(--aku-primary) 80%, transparent);
+    }
+    input:not(:disabled):hover ~ :global(button[data-akukui='glass'][data-variant='outline']) {
+      background-color: color-mix(in oklab, var(--aku-accent) 60%, transparent);
+      color: var(--aku-accent-foreground);
+      backdrop-filter: blur(var(--blur-xs));
+    }
+    :global(:where(.dark, .dark *, [data-theme='dark'], [data-theme='dark'] *))
+      input:not(:disabled):hover
+      ~ :global(button[data-akukui='glass'][data-variant='outline']) {
+      background-color: color-mix(in oklab, var(--aku-input) 45%, transparent);
+      backdrop-filter: blur(var(--blur-xs));
+    }
+    input:not(:disabled):hover ~ :global(button[data-akukui='tactile'][data-variant='default']) {
+      background-color: color-mix(in oklab, var(--aku-primary) 80%, transparent);
+    }
+    input:not(:disabled):hover ~ :global(button[data-akukui='tactile'][data-variant='outline']) {
+      background-color: var(--aku-outline-hover);
+    }
+  }
+  input:not(:disabled):active ~ :global(button[data-akukui='glass']) {
+    scale: 0.97;
+    transition-duration: 100ms;
+    transition-timing-function: var(--ease-out);
+  }
+  input:not(:disabled):active ~ :global(button[data-akukui='tactile']) {
+    scale: var(--aku-press-scale);
+    translate: 0 1px;
+    filter: brightness(var(--aku-press-brightness));
+    transition-duration: 80ms;
+    transition-timing-function: var(--aku-ease-out);
+    box-shadow:
+      inset 0 1px 3px rgb(0 0 0 / 0.2),
+      inset 0 0 0 transparent,
+      0 0 0 transparent;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .option :global(button[data-akukui='glass'][data-slot='button']),
+    .option :global(button[data-akukui='tactile'][data-slot='button']) {
+      transition: opacity 120ms ease;
+    }
+    input:not(:checked) ~ :global(button[data-akukui='glass'][data-variant='default']),
+    input:not(:disabled):active ~ :global(button[data-akukui='glass']),
+    input:not(:disabled):active ~ :global(button[data-akukui='tactile']) {
+      scale: none;
+      translate: none;
+    }
+  }
+  input {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    margin: 0;
+    opacity: 0;
+    cursor: pointer;
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+  @media (pointer: coarse) {
+    input {
+      inset-block: -0.4375rem;
+      height: 2.75rem;
+    }
+  }
+  input:disabled {
+    cursor: not-allowed;
+  }
+  input:disabled ~ :global(button) {
+    text-decoration: line-through;
+  }
+  input:focus-visible ~ :global(button) {
+    outline: 2px solid var(--aku-ring);
+    outline-offset: 2px;
+  }
+</style>

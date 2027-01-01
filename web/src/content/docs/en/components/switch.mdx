@@ -1,0 +1,23 @@
+---
+title: Switch
+description: Toggle a setting between on and off states immediately.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Toggle a setting between on and off states immediately.
+
+<ComponentExample component="switch" />
+
+## Installation
+
+<ComponentInstall component="switch" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Pair Switch with a `Label` using matching `id` and `for` (`htmlFor` in React) attributes. Use `size="sm"` for compact toolbars or dense settings rows.
+
+React wraps Base UI Switch and supports `checked`, `defaultChecked` and `onCheckedChange`. Astro and Svelte render a native checkbox input with `role="switch"`, and Svelte supports `bind:checked`.

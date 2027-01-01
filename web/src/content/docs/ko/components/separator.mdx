@@ -1,0 +1,23 @@
+---
+title: Separator
+description: 관련된 콘텐츠를 시각적, 의미적으로 구분합니다.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+관련된 콘텐츠를 시각적, 의미적으로 구분합니다.
+
+<ComponentExample component="separator" />
+
+## 설치
+
+<ComponentInstall component="separator" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+Separator는 기본적으로 `orientation="horizontal"`과 `role="separator"`를 적용합니다. 인라인 항목을 나눌 때는 flex 컨테이너 안에서 `orientation="vertical"`을 지정합니다.
+
+순수 장식용 구분선이라면 `role="none"`을 전달합니다.

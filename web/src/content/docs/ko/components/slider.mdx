@@ -1,0 +1,23 @@
+---
+title: Slider
+description: 트랙을 따라 숫자 값이나 범위를 선택합니다.
+---
+
+import SliderExample from '../../../../components/docs/examples/SliderExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+트랙을 따라 숫자 값이나 범위를 선택합니다.
+
+<SliderExample />
+
+## 설치
+
+<ComponentInstall component="slider" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+항상 `aria-label` 또는 `aria-labelledby`로 접근 가능한 이름을 제공합니다.
+
+React는 Base UI Slider를 감싸며 단일 값과 다중 썸 범위(`defaultValue={[25, 75]}`)를 모두 지원합니다. Astro와 Svelte는 네이티브 range 입력 요소를 렌더링하며 Svelte에서는 `bind:value`를 지원합니다.

@@ -1,0 +1,35 @@
+---
+title: Button
+description: Trigger an action or submit a form with a native button.
+---
+
+import ButtonExample from '../../../../components/docs/examples/ButtonExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Trigger an action or submit a form with a native button.
+
+<ButtonExample />
+
+## Installation
+
+<ComponentInstall component="button" />
+
+Import `src/akukui.css` once in your app entry or layout.
+
+## Usage
+
+Choose `variant="outline"` for a secondary action or `variant="destructive"` for an action such as deleting a file. Omit `variant` for the default appearance.
+
+The button accepts native attributes and defaults to `type="button"`. Set `type="submit"` to submit a form. Use `disabled` to prevent interaction and give icon-only buttons an accessible name.
+
+## Size
+
+Set `size` to `xs`, `sm`, `default` or `lg`.
+
+<ButtonExample example="sizes" />
+
+## Additional variants and sizes
+
+All styles also support `secondary`, `success`, `ghost` and `link` variants. For icon-only buttons, choose `icon`, `icon-xs`, `icon-sm` or `icon-lg`.
+
+<ButtonExample example="extended" />

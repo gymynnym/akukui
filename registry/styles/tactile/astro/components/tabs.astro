@@ -1,0 +1,184 @@
+---
+interface Props {
+  label: string
+  items: readonly { value: string; label: string; disabled?: boolean; content?: string }[]
+  orientation?: 'horizontal' | 'vertical'
+  variant?: 'default' | 'line'
+  value?: string
+  id?: string
+  syncKey?: string
+}
+const {
+  label,
+  items,
+  orientation = 'horizontal',
+  variant = 'default',
+  value,
+  id = crypto.randomUUID(),
+  syncKey,
+} = Astro.props
+const selected =
+  items.find((item) => item.value === value && !item.disabled) ?? items.find((item) => !item.disabled)
+const icons = await Promise.all(items.map((_, i) => Astro.slots.render('icon-' + i)))
+const panels = await Promise.all(items.map((_, i) => Astro.slots.render('panel-' + i)))
+const key = Symbol.for('akukui:tabs-restore')
+const locals = Astro.locals as App.Locals & { [key]?: boolean }
+const restore = syncKey && !locals[key]
+if (restore) locals[key] = true
+const list =
+  'inline-flex w-fit max-w-full items-center rounded-[var(--aku-radius-lg)] p-[3px] data-[variant=default]:bg-[var(--aku-muted)] data-[variant=default]:[background-image:linear-gradient(to_bottom,var(--aku-button-shade),transparent_70%)] data-[variant=default]:shadow-[inset_0_1px_2px_var(--aku-press-well),0_1px_0_var(--aku-surface-highlight)] data-[variant=line]:gap-1 aria-[orientation=vertical]:flex-col not-aria-[orientation=vertical]:h-9'
+const tab =
+  'relative inline-flex cursor-pointer items-center justify-center rounded-[var(--aku-radius-md)] border border-transparent bg-transparent px-2 py-1 text-sm font-medium whitespace-nowrap text-[var(--aku-muted-foreground)] hover:text-[var(--aku-foreground)] disabled:pointer-events-none disabled:opacity-50 aria-selected:text-[var(--aku-foreground)] outline-none focus-visible:border-[var(--aku-ring)] focus-visible:ring-3 focus-visible:ring-[var(--aku-ring)]/50 motion-safe:[transition:scale_280ms_var(--aku-press-spring),translate_280ms_var(--aku-press-spring),box-shadow_200ms_var(--aku-ease-out),background-color_150ms_ease,border-color_150ms_ease,color_150ms_ease]'
+const variants = {
+  default:
+    'aria-selected:bg-[var(--aku-outline-bg)] aria-selected:focus-visible:border-[var(--aku-ring)] aria-selected:border-[color-mix(in_oklab,var(--aku-border),var(--aku-foreground)_6%)] aria-selected:[background-image:linear-gradient(to_bottom,transparent_35%,var(--aku-button-shade))] aria-selected:shadow-[inset_0_1px_0_var(--aku-button-highlight),inset_0_-2px_0_var(--aku-button-shade),0_1px_2px_var(--aku-button-drop)] motion-safe:active:scale-[var(--aku-press-scale)] motion-safe:active:translate-y-px motion-safe:active:duration-[80ms]',
+  line: 'aria-selected:after:absolute aria-selected:after:inset-x-0 aria-selected:after:-bottom-1 aria-selected:after:h-0.5 aria-selected:after:bg-current',
+}
+---
+
+{restore && (
+  <script is:inline>
+    if (!customElements.get('akukui-tabs-restore')) {
+      customElements.define(
+        'akukui-tabs-restore',
+        class extends HTMLElement {
+          connectedCallback() {
+            const root = this.parentElement
+            let value
+            try {
+              value = localStorage.getItem('akukui-synced-tabs__' + root.dataset.syncKey)
+            } catch {
+              return
+            }
+            const tabs = [...root.querySelectorAll(':scope > .tablist-wrapper [role=tab]')]
+            const index = tabs.findIndex((tab) => !tab.disabled && tab.value === value)
+            if (index < 0) return
+            const panels = root.querySelectorAll(':scope > [role=tabpanel]')
+            tabs.forEach((tab, i) => {
+              tab.setAttribute('aria-selected', String(i === index))
+              tab.tabIndex = i === index ? 0 : -1
+              panels[i].hidden = i !== index
+            })
+          }
+        },
+      )
+    }
+  </script>
+)}
+
+<akukui-tabs
+  data-akukui="tactile"
+  class="flex gap-2 text-sm text-[var(--aku-foreground)] data-[orientation=horizontal]:flex-col"
+  data-slot="tabs"
+  data-orientation={orientation}
+  data-sync-key={syncKey}
+>
+  <div class="tablist-wrapper max-w-full overflow-x-auto">
+    <div
+      class={list}
+      role="tablist"
+      aria-label={label}
+      aria-orientation={orientation}
+      data-slot="tabs-list"
+      data-variant={variant}
+    >
+      {items.map((item, i) => (
+        <button
+          type="button"
+          class:list={[tab, variants[variant], 'gap-1.5']}
+          role="tab"
+          data-slot="tabs-trigger"
+          value={item.value}
+          disabled={item.disabled}
+          id={id + '-tab-' + i}
+          aria-controls={id + '-panel-' + i}
+          aria-selected={item === selected ? 'true' : 'false'}
+          tabindex={item === selected ? 0 : -1}
+        >
+          <Fragment set:html={icons[i]} />
+          {item.label}
+        </button>
+      ))}
+    </div>
+  </div>
+  {items.map((item, i) => (
+    <div
+      role="tabpanel"
+      data-slot="tabs-content"
+      tabindex="0"
+      id={id + '-panel-' + i}
+      aria-labelledby={id + '-tab-' + i}
+      hidden={item !== selected}
+    >
+      {panels[i] ? <Fragment set:html={panels[i]} /> : item.content}
+    </div>
+  ))}
+  {syncKey && <akukui-tabs-restore />}
+</akukui-tabs>
+
+<script>
+  class AkukuiTabs extends HTMLElement {
+    private tabs = [...this.querySelectorAll<HTMLButtonElement>(':scope > .tablist-wrapper [role=tab]')]
+    private panels = this.querySelectorAll<HTMLElement>(':scope > [role=tabpanel]')
+
+    constructor() {
+      super()
+      const enabled = this.tabs.filter((tab) => !tab.disabled)
+      const vertical = this.dataset.orientation === 'vertical'
+      enabled.forEach((tab, index) => {
+        tab.addEventListener('click', () => this.select(tab))
+        tab.addEventListener('keydown', (event) => {
+          let next
+          switch (event.key) {
+            case 'Home':
+              next = 0
+              break
+            case 'End':
+              next = enabled.length - 1
+              break
+            case vertical ? 'ArrowUp' : 'ArrowLeft':
+              next = (index + enabled.length - 1) % enabled.length
+              break
+            case vertical ? 'ArrowDown' : 'ArrowRight':
+              next = (index + 1) % enabled.length
+              break
+            default:
+              return
+          }
+          event.preventDefault()
+          this.select(enabled[next])
+        })
+      })
+    }
+
+    private activate(value: string) {
+      const selected = this.tabs.find((tab) => tab.value === value && !tab.disabled)
+      if (!selected) return
+      this.tabs.forEach((tab, i) => {
+        tab.setAttribute('aria-selected', String(tab === selected))
+        tab.tabIndex = tab === selected ? 0 : -1
+        this.panels[i].hidden = tab !== selected
+      })
+    }
+
+    private select(tab: HTMLButtonElement) {
+      if (tab.getAttribute('aria-selected') === 'true') return
+      const top = this.getBoundingClientRect().top
+      this.activate(tab.value)
+      tab.focus({ preventScroll: true })
+      const key = this.dataset.syncKey
+      if (!key) return
+      for (const other of document.querySelectorAll<AkukuiTabs>('akukui-tabs[data-sync-key]')) {
+        if (other !== this && other.dataset.syncKey === key) other.activate(tab.value)
+      }
+      window.scrollBy({ top: this.getBoundingClientRect().top - top, behavior: 'instant' })
+      try {
+        localStorage.setItem('akukui-synced-tabs__' + key, tab.value)
+      } catch {
+        return
+      }
+    }
+  }
+
+  if (!customElements.get('akukui-tabs')) customElements.define('akukui-tabs', AkukuiTabs)
+</script>

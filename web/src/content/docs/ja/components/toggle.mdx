@@ -1,0 +1,23 @@
+---
+title: Toggle
+description: 押下状態と解除状態の 2 状態を切り替えるボタンです。
+---
+
+import ToggleExample from '../../../../components/docs/examples/ToggleExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+押下状態と解除状態の 2 状態を切り替えるボタンです。
+
+<ToggleExample />
+
+## インストール
+
+<ComponentInstall component="toggle" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+枠線付きコントロールには `variant="outline"` を指定し、ツールバーのトグルには `variant` を省略します。`size` は `sm`、`default`、`lg` に対応します。
+
+React は Base UI Toggle（`pressed`、`defaultPressed`、`onPressedChange`）をラップします。Astro はボタンを押すたびに `aria-pressed` を切り替え、Svelte では `bind:pressed` を利用できます。

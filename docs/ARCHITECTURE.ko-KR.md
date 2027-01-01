@@ -1,0 +1,15 @@
+# 아키텍처
+
+[English](ARCHITECTURE.md) / [한국어](ARCHITECTURE.ko-KR.md)
+
+루트 패키지에서 정적 Astro 앱을 관리한다. [Starlight](../web/astro.config.mjs)는 `web/src/content/docs/`의 영어(`en/`), 한국어(`ko/`), 일본어(`ja/`) MDX와 [로케일 카탈로그](../web/src/locales/ko.yml) 및 미번역 페이지용 [폴백 안내](../web/src/components/global/FallbackContentNotice.astro)를 제공한다.
+
+[홈 페이지](../web/src/components/home/HomePage.astro)는 `/`에서 영어로, `/<locale>/`에서 선택한 언어로 표시한다. 헤더와 푸터의 로고는 현재 언어의 홈으로 연결하고 docs 링크는 Button 문서로 연결한다. [첫 화면](../web/src/components/home/Wave.astro)은 [Wave 이펙트](../registry/effects/astro/components/wave.astro)를 배경으로 프레임워크 아이콘 아래에 로고 글자를 중앙 정렬한다. Basic 버튼으로 설치 가이드와 컴포넌트 문서를 연다. 동작 줄이기를 활성화하면 파도가 정지한다.
+
+[Astro 설정](../web/astro.config.mjs)은 `registry/styles/*/style.json`을 읽고 검증한 뒤 Vite를 통해 [스타일 선택 로직](../web/src/style-support.ts)에 메타데이터를 전달한다. [문서 스타일 로더](../web/src/components/docs/styles.ts)는 각 스타일의 CSS와 Astro 컴포넌트를 자동 불러와 [컴포넌트 예제](../web/src/components/docs/examples/ButtonExample.astro)가 스타일 ID를 하드코딩하지 않고 지원하는 모든 스타일의 미리보기를 렌더링한다. [스타일 선택기](../web/src/components/docs/StylePicker.astro)는 선택한 스타일을 로컬 저장소에 기록하고 페이지나 언어를 전환할 때 미리보기, 소스와 설치 명령에 다시 적용한다. 탐색한 매니페스트에 따라 탭의 활성화 여부와 사이드바 링크의 제목 속성을 결정한다. 선택한 항목은 해당 스타일의 기본 버튼으로, 나머지 항목은 아웃라인 버튼으로 표시한다. 저장한 스타일을 지원하지 않는 페이지에서는 해당 탭을 비활성화하고 저장 값을 유지한 채 첫 번째 지원 스타일을 선택한다. 프레임워크 탭을 선택하면 예제 코드, 컴포넌트 소스와 설치 명령이 함께 전환된다. 패키지 매니저 탭은 설치 명령을 npm, yarn, pnpm, bun 사이에서 동기화해 전환한다. [Create](../web/src/components/create/CreatePage.astro)는 Basic React 컴포넌트로 구성한 커스터마이저와 실시간 컴포넌트 미리보기를 통해 스타일, 기본 색상, 강조 색상, 모서리 반경을 조합하고(아이콘 라이브러리는 Lucide 고정) URL 쿼리에 동기화하며, Copy Command 대화상자에서 프레임워크 및 패키지 매니저 탭, 구문 강조된 CLI 설치 명령과 선택적 `src/akukui.css` 재정의 코드를 제공한다. 헤더 레이아웃은 문서 페이지와 동일한 전체 폭을 유지한다. [web CSS](../web/src/styles/web.css)는 `blog`의 목록 페이지와 동일한 글꼴, 무채색 팔레트, 본문 폭과 여백을 적용한다. [헤더](../web/src/components/global)에 docs, create 링크와 [검색](../web/src/components/global/Search.tsx), 라이트/다크 모드 전환 버튼, 언어 선택기를 배치한다. 코드와 설치 명령의 탭은 Basic의 [Astro Tabs](../registry/styles/basic/astro/components/tabs.astro)를, 언어 선택기는 [React Select](../registry/styles/basic/react/components/select.tsx)를 사용한다. 검색은 Basic의 [React Dialog](../registry/styles/basic/react/components/dialog.tsx)와 cmdk로 현재 로케일의 Starlight 사이드바와 Pagefind 인덱스를 탐색한다. 개발 환경에서는 제목과 설명을 검색하며 정적 빌드에서는 본문 섹션도 검색한다. [모바일 메뉴 버튼](../web/src/components/global/MobileMenuToggle.astro)은 사이드바 팝오버의 열림 상태에 따라 아이콘을 전환한다. [모바일 목차](../web/src/styles/mobile-toc.css)는 Starlight의 기본 펼침 동작과 현재 섹션 추적을 유지한다. 동작 줄이기를 활성화하면 메뉴 아이콘, 목차와 테마의 전환 애니메이션을 생략한다. 데스크톱 사이드바는 화면 왼쪽 끝에 배치하며 가이드, 컴포넌트와 이펙트 그룹에 Lucide 아이콘을 표시한다. 설치용 테마에는 문서 전용 글꼴 파일과 레이아웃을 포함하지 않는다.
+
+[빌더](../scripts/registry/build.go)는 프레임워크, 스타일 ID, 이름으로 아이템을 식별하고 해당 조합 안에서 의존성을 해석한 뒤 manifest마다 소스와 CSS를 별도 디렉터리에 준비해 프레임워크별 CLI를 실행한다. 모든 CLI 빌드가 성공하면 생성 경로인 `public/r/`를 교체한다. [검증기](../scripts/registry/validate.go)는 CLI 스키마, 인덱스, 의존성, 설치 경로와 JSON에 포함된 원본을 카탈로그와 대조한다.
+
+Astro 빌드는 생성한 JSON을 `dist/r/`로 복사하고 정적 Pagefind 인덱스를 생성한다. 소비 프로젝트에는 [레지스트리 계약](features/registry/contract.ko-KR.md)에서 정의한 파일만 설치한다.
+
+`registry/effects/`의 독립 이펙트는 스타일별 프리셋과 분리한다. 빌더가 프레임워크별 이펙트 소스와 공통 CSS, 필요한 경우 캔버스 렌더러를 `public/r/<framework>/effects/`에 패키징한다.

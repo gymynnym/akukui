@@ -1,0 +1,17 @@
+---
+title: Context Menu
+description: 트리거를 마우스 오른쪽 버튼으로 클릭해 작업 목록을 엽니다.
+---
+
+import ContextMenuExample from '../../../../components/docs/examples/ContextMenuExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+트리거를 마우스 오른쪽 버튼으로 클릭해 작업 목록을 엽니다. React와 Svelte는 `onAction(value)`를 호출합니다. Astro는 `action` 이벤트의 `detail`로 선택한 값을 전달합니다.
+
+<ContextMenuExample />
+
+## 설치
+
+<ComponentInstall component="context-menu" />
+
+앱 진입점이나 레이아웃에서 `src/akukui.css`를 한 번 불러옵니다.

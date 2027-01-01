@@ -1,0 +1,23 @@
+---
+title: Input Group
+description: Combine an input or textarea with leading, trailing or block addons in one control.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Combine an input or textarea with leading, trailing or block addons in one control.
+
+<ComponentExample component="input-group" />
+
+## Installation
+
+<ComponentInstall component="input-group" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Place `Input` or `Textarea` inside `InputGroup` along with `data-slot="input-group-addon"` elements for prefixes, suffixes, keyboard hints or compact action buttons.
+
+Focus, `aria-invalid="true"` and `disabled` states on the inner control automatically style the outer `InputGroup` container. Set `size` to `sm`, `default` or `lg` for inline inputs, or add `data-align="block-start"` / `data-align="block-end"` to addons paired with a `Textarea`.

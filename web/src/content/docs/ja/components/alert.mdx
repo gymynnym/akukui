@@ -1,0 +1,23 @@
+---
+title: Alert
+description: 重要な通知やエラーフィードバックをコールアウトとして表示します。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+重要な通知やエラーフィードバックをコールアウトとして表示します。
+
+<ComponentExample component="alert" />
+
+## インストール
+
+<ComponentInstall component="alert" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+Alert はデフォルトで `role="alert"` を持つコンテナを描画します。見出し要素と段落を組み合わせてメッセージを構成します。
+
+注意が必要なエラーや警告には `variant="destructive"` を指定します。緊急度の低い状態通知には `role="status"` を渡してください。

@@ -1,0 +1,74 @@
+---
+import Example from '../Example.astro'
+import { styles } from '../styles'
+
+interface Props {
+  example?: 'variants' | 'sizes' | 'extended'
+}
+
+const { example = 'variants' } = Astro.props
+const samples = {
+  extended: [
+    { label: 'Secondary', props: { variant: 'secondary' } },
+    { label: 'Success', props: { variant: 'success' } },
+    { label: 'Ghost', props: { variant: 'ghost' } },
+    { label: 'Link', props: { variant: 'link' } },
+    { label: 'Add', props: { size: 'icon', 'aria-label': 'Add', variant: 'outline' } },
+  ],
+  variants: [
+    { label: 'Default', props: {} },
+    { label: 'Outline', props: { variant: 'outline' } },
+    { label: 'Delete', props: { variant: 'destructive' } },
+    { label: 'Disabled', props: { disabled: true } },
+  ],
+  sizes: [
+    { label: 'Extra small', props: { size: 'xs' } },
+    { label: 'Small', props: { size: 'sm' } },
+    { label: 'Default', props: {} },
+    { label: 'Large', props: { size: 'lg' } },
+  ],
+} as const
+const items = samples[example]
+
+const lines = items.map(({ label, props }) => {
+  const attrs = Object.entries(props)
+    .map(([key, value]) => (value === true ? ' ' + key : ` ${key}="${value}"`))
+    .join('')
+  const content =
+    'aria-label' in props
+      ? '<svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor"><path d="M8 2v12M2 8h12" /></svg>'
+      : label
+  return `<Button${attrs}>${content}</Button>`
+})
+---
+
+<Example
+  component="button"
+  example={example}
+  showStylePicker={example === 'variants'}
+  markup={`<div class="flex flex-wrap items-center gap-3">
+${lines.map((line) => '  ' + line).join('\n')}
+</div>`}
+>
+  {styles.map(({ id, name, Button }) => (
+    <div data-preview-style={id}>
+      <div
+        class="preview flex flex-wrap items-center gap-3"
+        role="group"
+        aria-label={name + ' button ' + example}
+      >
+        {items.map(({ label, props }) => (
+          <Button {...props}>
+            {'aria-label' in props ? (
+              <svg aria-hidden="true" width="16" height="16" viewBox="0 0 16 16" stroke="currentColor">
+                <path d="M8 2v12M2 8h12" />
+              </svg>
+            ) : (
+              label
+            )}
+          </Button>
+        ))}
+      </div>
+    </div>
+  ))}
+</Example>

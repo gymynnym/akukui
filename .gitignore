@@ -1,0 +1,9 @@
+node_modules/
+.astro/
+.wrangler/
+.dev.vars*
+dist/
+public/r/
+.registry-*/
+.DS_Store
+.env*

@@ -1,0 +1,23 @@
+---
+title: Button Group
+description: Group related buttons into a joined horizontal or vertical control strip.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Group related buttons into a joined horizontal or vertical control strip.
+
+<ComponentExample component="button-group" />
+
+## Installation
+
+<ComponentInstall component="button-group" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Place `Button` components inside `ButtonGroup` to collapse adjacent borders and join outer corners. Provide an accessible name with `aria-label` or `aria-labelledby`.
+
+Set `orientation="vertical"` to stack controls vertically. Nest `ButtonGroup` elements inside another `ButtonGroup` to separate related action clusters with a gap, or add `data-slot="button-group-text"` to a static label element.

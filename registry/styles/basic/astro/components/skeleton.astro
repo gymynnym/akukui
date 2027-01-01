@@ -1,0 +1,17 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'div'>
+
+const { 'aria-hidden': ariaHidden = true, class: className, ...props } = Astro.props
+const base =
+  'block animate-pulse rounded-[var(--aku-radius-lg)] bg-[var(--aku-muted)] motion-reduce:animate-none'
+---
+
+<div
+  {...props}
+  aria-hidden={ariaHidden}
+  class:list={[base, className]}
+  data-akukui="basic"
+  data-slot="skeleton"
+></div>

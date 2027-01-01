@@ -1,0 +1,30 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+interface Props extends HTMLAttributes<'div'> {
+  orientation?: 'horizontal' | 'vertical'
+}
+
+const { role = 'group', orientation = 'horizontal', class: className, ...props } = Astro.props
+
+const base =
+  'inline-flex w-fit max-w-full items-stretch *:focus-visible:relative *:focus-visible:z-10 *:hover:relative *:hover:z-10 has-[>[data-slot=button-group]]:gap-2 [&>[data-slot=button-group-text]]:inline-flex [&>[data-slot=button-group-text]]:items-center [&>[data-slot=button-group-text]]:gap-2 [&>[data-slot=button-group-text]]:rounded-[var(--aku-radius-md)] [&>[data-slot=button-group-text]]:border [&>[data-slot=button-group-text]]:border-[var(--aku-border)] [&>[data-slot=button-group-text]]:bg-[var(--aku-muted)] [&>[data-slot=button-group-text]]:px-2.5 [&>[data-slot=button-group-text]]:text-sm [&>[data-slot=button-group-text]]:font-medium [&>[data-slot=button-group-text]]:text-[var(--aku-muted-foreground)]'
+
+const orientations = {
+  horizontal:
+    'flex-row [&:not(:has(>[data-slot=button-group]))>*:not(:first-child)]:-ml-px [&:not(:has(>[data-slot=button-group]))>*:not(:first-child)]:rounded-l-none [&:not(:has(>[data-slot=button-group]))>*:not(:last-child)]:rounded-r-none',
+  vertical:
+    'flex-col [&:not(:has(>[data-slot=button-group]))>*:not(:first-child)]:-mt-px [&:not(:has(>[data-slot=button-group]))>*:not(:first-child)]:rounded-t-none [&:not(:has(>[data-slot=button-group]))>*:not(:last-child)]:rounded-b-none',
+} as const
+---
+
+<div
+  {...props}
+  role={role}
+  class:list={[base, orientations[orientation], className]}
+  data-akukui="tactile"
+  data-slot="button-group"
+  data-orientation={orientation}
+>
+  <slot />
+</div>

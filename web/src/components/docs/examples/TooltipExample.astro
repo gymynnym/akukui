@@ -1,0 +1,16 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['tooltip'])
+---
+
+<Example component="tooltip" example="tooltip" markup={`<Tooltip label="Save">Save changes</Tooltip>`}>
+  {sets.map(({ style: { id }, components: { tooltip: Tooltip } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <Tooltip label="Save">Save changes</Tooltip>
+      </div>
+    </div>
+  ))}
+</Example>

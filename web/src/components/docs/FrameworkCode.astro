@@ -1,0 +1,25 @@
+---
+import { Code } from 'astro:components'
+import { codeThemes } from '../../styles/code-themes'
+import SyncedTabs from './SyncedTabs.astro'
+import { frameworkCodeClass, labels, type Framework } from './styles'
+
+interface Props {
+  frameworks: Framework[]
+  code: (framework: Framework) => string
+}
+
+const { frameworks, code } = Astro.props
+const languages = { react: 'tsx', astro: 'astro', svelte: 'svelte' } as const
+const tabs = frameworks.map((framework) => ({ label: labels[framework], icon: framework }))
+---
+
+<div class:list={[frameworkCodeClass, '[&>akukui-tabs>.tablist-wrapper]:me-9']}>
+  <SyncedTabs syncKey="framework" tabs={tabs}>
+    {frameworks.map((framework, index) => (
+      <Fragment slot={`panel-${index}`}>
+        <Code code={code(framework)} lang={languages[framework]} themes={codeThemes} />
+      </Fragment>
+    ))}
+  </SyncedTabs>
+</div>

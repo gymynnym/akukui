@@ -1,0 +1,94 @@
+---
+import { messages } from '../../../locales'
+import Starlight from '../../../../../registry/effects/astro/components/starlight.astro'
+import Example from '../Example.astro'
+import { styles } from '../styles'
+
+const levels = ['low', 'medium', 'high', 'xhigh', 'max'] as const
+const t = messages(Astro.locals.starlightRoute.locale)
+const generate = t('effects.generate')
+const intensity = t('effects.intensity')
+const stop = t('effects.still')
+const previewStyle = styles[0]
+const Button = previewStyle.Button
+const markup = `<button type="button" class="relative rounded-lg bg-blue-600 px-5 py-2 text-white">
+  <Starlight />
+  <span class="relative">Generate</span>
+</button>`
+---
+
+<Example component="starlight" example="starlight" markup={markup}>
+  <div class="preview gap-4">
+    <Button class="relative min-w-28">
+      <Starlight />
+      <span class="relative">{generate}</span>
+    </Button>
+    <Button class="relative min-w-28" disabled>
+      <Starlight still />
+      <span class="relative">{stop}</span>
+    </Button>
+  </div>
+</Example>
+<Example
+  component="starlight"
+  example="intensity"
+  markup={`<div class="relative h-5 w-60 rounded-full bg-blue-600 text-white">
+  <Starlight effort="high" />
+</div>`}
+>
+  <div class="preview">
+    <div class="flex w-full max-w-xs flex-col gap-4 text-sm" data-effort-preview>
+      <label class="flex justify-between font-medium" for="effort">
+        {intensity}
+        <output for="effort">high</output>
+      </label>
+      <div class="relative flex h-6 items-center" data-akukui={previewStyle.id}>
+        <div class="relative h-5 w-full overflow-hidden rounded-full bg-[var(--aku-muted)] shadow-[inset_0_1px_2px_rgb(0_0_0/0.12)]">
+          <div
+            data-fill
+            class="relative h-full w-1/2 bg-[var(--aku-primary)] text-[var(--aku-primary-foreground)] [background-image:linear-gradient(to_bottom,rgb(255_255_255/0.22),transparent_60%),linear-gradient(to_bottom,transparent_50%,rgb(0_0_0/0.1))] shadow-[inset_0_1px_0_rgb(255_255_255/0.28),inset_0_-1px_0_rgb(0_0_0/0.12)]"
+          >
+            {levels.map((level) => (
+              <span hidden={level !== 'high'} data-level={level}>
+                <Starlight effort={level} />
+              </span>
+            ))}
+          </div>
+          {levels.map((_, i) => (
+            <span
+              class="pointer-events-none absolute top-1/2 size-1 -translate-1/2 rounded-full bg-[var(--aku-primary-foreground)]/60"
+              style={'left:calc(12px + (100% - 24px) * ' + i / 4 + ')'}
+            ></span>
+          ))}
+        </div>
+        <input
+          class="absolute inset-0 m-0 h-6 w-full cursor-pointer appearance-none rounded-full bg-transparent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--aku-ring)] [&::-webkit-slider-thumb]:size-6 [&::-webkit-slider-thumb]:appearance-none [&::-webkit-slider-thumb]:rounded-full [&::-webkit-slider-thumb]:border [&::-webkit-slider-thumb]:border-[var(--aku-primary)] [&::-webkit-slider-thumb]:bg-[var(--aku-background)] [&::-webkit-slider-thumb]:shadow-md [&::-moz-range-thumb]:size-6 [&::-moz-range-thumb]:rounded-full [&::-moz-range-thumb]:border [&::-moz-range-thumb]:border-[var(--aku-primary)] [&::-moz-range-thumb]:bg-[var(--aku-background)]"
+          id="effort"
+          type="range"
+          min="0"
+          max="4"
+          value="2"
+          aria-valuetext="high"
+        />
+      </div>
+    </div>
+  </div>
+</Example>
+<script>
+  const root = document.querySelector<HTMLElement>('[data-effort-preview]')!
+  const control = root.querySelector('input')!
+  const levels = root.querySelectorAll<HTMLElement>('[data-level]')
+  function sync() {
+    const index = control.valueAsNumber
+    levels.forEach((level, i) => {
+      level.hidden = i !== index
+    })
+    const label = levels[index].dataset.level!
+    root.querySelector('output')!.value = label
+    control.setAttribute('aria-valuetext', label)
+    root.querySelector<HTMLElement>('[data-fill]')!.style.width =
+      'calc(12px + (100% - 24px) * ' + index / (levels.length - 1) + ')'
+  }
+  control.addEventListener('input', sync)
+  sync()
+</script>

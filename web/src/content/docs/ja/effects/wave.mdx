@@ -1,0 +1,21 @@
+---
+title: Wave
+description: akukui のホームページと同じように、小さな点が波を描く背景を表示します。
+---
+
+import WaveExample from '../../../../components/docs/examples/WaveExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+akukui のホームページと同じように、小さな点が波を描く背景を表示します。
+
+<WaveExample />
+
+## インストール
+
+<ComponentInstall component="wave" />
+
+高さのある親要素に `relative isolate` を指定し、その中に `<Wave />` を配置します。点は親要素の文字色を継承し、リンクやボタンのクリックを妨げません。
+
+`<Wave still />` を指定するか、システムで視差効果を減らす設定を有効にすると、波が静止します。画面外にスクロールしたときやタブが非表示になったときはアニメーションが一時停止します。
+
+コンポーネントと一緒に `wave.css` と `wave-renderer.ts` がインストールされます。スタイルプリセットは不要です。

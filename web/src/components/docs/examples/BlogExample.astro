@@ -1,0 +1,56 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+interface Props {
+  component: 'badge' | 'card'
+}
+const { component } = Astro.props
+const badges = [
+  { label: 'Featured', variant: 'default' },
+  { label: 'Astro', variant: 'outline' },
+  { label: 'Design', variant: 'secondary' },
+  { label: 'Failed', variant: 'destructive' },
+  { label: 'Draft', variant: 'ghost' },
+  { label: 'Details', variant: 'link' },
+] as const
+const post = {
+  category: 'Field notes',
+  title: 'A quieter reading experience',
+  description: 'How type, spacing and contrast shape the rhythm of a post.',
+}
+const markup =
+  component === 'card'
+    ? `<Card class="w-full max-w-sm">
+  <header>${post.category}</header>
+  <h3>${post.title}</h3>
+  <p>${post.description}</p>
+</Card>`
+    : `<div class="flex flex-wrap gap-2">
+${badges.map(({ label, variant }) => `  <Badge variant="${variant}">${label}</Badge>`).join('\n')}
+</div>`
+
+const sets = styleSets([component])
+---
+
+<Example component={component} example={component} markup={markup}>
+  {sets.map(({ style: { id }, components }) => {
+    const Badge = components.badge
+    const Card = components.card
+    return (
+      <div data-preview-style={id}>
+        <div class="preview gap-2">
+          {component === 'badge' ? (
+            badges.map(({ label, variant }) => <Badge variant={variant}>{label}</Badge>)
+          ) : (
+            <Card class="w-full max-w-sm">
+              <header>{post.category}</header>
+              <h3>{post.title}</h3>
+              <p>{post.description}</p>
+            </Card>
+          )}
+        </div>
+      </div>
+    )
+  })}
+</Example>

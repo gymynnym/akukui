@@ -1,0 +1,35 @@
+---
+title: Button
+description: ネイティブのボタン要素でアクションを実行したりフォームを送信したりします。
+---
+
+import ButtonExample from '../../../../components/docs/examples/ButtonExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+ネイティブのボタン要素でアクションを実行したりフォームを送信したりします。
+
+<ButtonExample />
+
+## インストール
+
+<ComponentInstall component="button" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を一度だけ読み込みます。
+
+## 使い方
+
+副次的なアクションには `variant="outline"`、ファイル削除のような破壊的なアクションには `variant="destructive"` を指定します。デフォルトの見た目にする場合は `variant` を省略します。
+
+ネイティブのボタン属性をそのまま渡すことができ、デフォルトは `type="button"` です。フォームを送信する場合は `type="submit"` を指定します。操作を無効にする場合は `disabled` を設定し、アイコンのみのボタンにはアクセシブルな名前を付与してください。
+
+## サイズ
+
+`size` には `xs`、`sm`、`default`、`lg` のいずれかを指定します。
+
+<ButtonExample example="sizes" />
+
+## その他のバリエーションとサイズ
+
+すべてのスタイルで `secondary`、`success`、`ghost`、`link` にも対応します。アイコン専用ボタンは `icon`、`icon-xs`、`icon-sm`、`icon-lg` を指定します。
+
+<ButtonExample example="extended" />

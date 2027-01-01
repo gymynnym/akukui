@@ -1,0 +1,21 @@
+---
+title: Command
+description: Type to filter commands by label. Use the arrow keys to highlight a command and press Enter to run it. Disabled commands stay visible and cannot run.
+---
+
+import CommandExample from '../../../../components/docs/examples/CommandExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Type to filter commands by label. Use the arrow keys to highlight a command and press Enter to run it. Disabled commands stay visible and cannot run.
+
+<CommandExample />
+
+Give each item a unique `value` and a `label`. The optional `shortcut` displays a hint. Register the shortcut in your app to activate it.
+
+React and Svelte pass the value to `onAction`. In Astro, listen for the bubbling `action` event on the command and read `event.detail`. Customize the no-results message with `empty`.
+
+## Installation
+
+<ComponentInstall component="command" />
+
+Import `src/akukui.css` once in your app entry or layout.

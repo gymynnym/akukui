@@ -1,0 +1,35 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['toggle'])
+---
+
+<Example
+  component="toggle"
+  example="toggle"
+  markup={`<div class="flex flex-wrap items-center gap-2">
+  <Toggle pressed>Bold</Toggle>
+  <Toggle variant="outline">Italic</Toggle>
+  <Toggle variant="outline" pressed>Underline</Toggle>
+</div>`}
+  reactMarkup={`<div class="flex flex-wrap items-center gap-2">
+  <Toggle defaultPressed>Bold</Toggle>
+  <Toggle variant="outline">Italic</Toggle>
+  <Toggle variant="outline" defaultPressed>Underline</Toggle>
+</div>`}
+>
+  {sets.map(({ style: { id }, components: { toggle: Toggle } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <div class="flex flex-wrap items-center gap-2">
+          <Toggle pressed>Bold</Toggle>
+          <Toggle variant="outline">Italic</Toggle>
+          <Toggle variant="outline" pressed>
+            Underline
+          </Toggle>
+        </div>
+      </div>
+    </div>
+  ))}
+</Example>

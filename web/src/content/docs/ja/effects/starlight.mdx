@@ -1,0 +1,17 @@
+---
+title: Starlight
+description: ボタンや進捗バー、スライダーに星のきらめきを重ねます。
+---
+
+import StarlightExample from '../../../../components/docs/examples/StarlightExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+ボタンや進捗バー、スライダーに星のきらめきを重ねます。
+
+<StarlightExample />
+
+## インストール
+
+<ComponentInstall component="starlight" />
+
+`relative` を指定した親要素の中に `<Starlight />` を配置します。星と発光の色は `currentColor` に追従するため、明るい面でも暗い面でも視認できます。`effort` を省略するとボタン用の効果になります。`low`、`medium`、`high`、`xhigh`、`max` で星の密度、サイズ、周期を調整できます。`still` は背景の点だけを表示します。視差効果を減らす設定では不透明度だけが変化します。`starlight.css` を直接読み込むため、スタイルプリセットなしで利用できます。

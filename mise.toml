@@ -1,0 +1,204 @@
+[tools]
+node = "26.15.1"
+pnpm = "12.30.1"
+go = "1.27.5"
+"go:golang.org/x/vuln/cmd/govulncheck" = "1.11.0"
+gitleaks = "8.30.1"
+lefthook = "2.3.3"
+
+[tasks."web:dev"]
+run = "pnpm run web:dev"
+
+[tasks.dev]
+depends = ["registry:build"]
+run = "pnpm run web:dev"
+
+[tasks."web:lint"]
+run = "pnpm run web:lint"
+
+[tasks."registry:lint"]
+run = "pnpm run registry:lint"
+
+[tasks."scripts:hooks:lint"]
+run = "go -C scripts/hooks vet ./..."
+
+[tasks."scripts:registry:lint"]
+run = "go -C scripts/registry vet ./..."
+
+[tasks."scripts:web:lint"]
+run = "go -C scripts/web vet ./..."
+
+[tasks."web:typecheck"]
+run = "pnpm run web:typecheck"
+
+[tasks."registry:ts:typecheck"]
+run = "pnpm run registry:ts:typecheck"
+
+[tasks."registry:svelte:typecheck"]
+run = "pnpm run registry:svelte:typecheck"
+
+[tasks."registry:typecheck"]
+depends = ["registry:ts:typecheck", "registry:svelte:typecheck"]
+
+[tasks.typecheck]
+depends = ["web:typecheck", "registry:typecheck"]
+
+[tasks."registry:build"]
+run = "go -C scripts/registry run . build"
+
+[tasks."registry:validate"]
+run = "go -C scripts/registry run . validate"
+
+[tasks."registry:test"]
+run = "pnpm run registry:test"
+
+[tasks."web:build"]
+run = "pnpm run web:build"
+
+[tasks."web:validate"]
+run = "go -C scripts/web run ."
+
+[tasks."scripts:hooks:test"]
+run = "go -C scripts/hooks test ./..."
+
+[tasks."scripts:registry:test"]
+run = "go -C scripts/registry test ./..."
+
+[tasks."scripts:web:test"]
+run = "go -C scripts/web test ./..."
+
+[tasks."repo:format:write"]
+run = "pnpm run format:write"
+
+[tasks."repo:format:check"]
+run = "pnpm run format:check"
+
+[tasks."scripts:hooks:format:write"]
+run = "gofmt -s -w scripts/hooks"
+
+[tasks."scripts:registry:format:write"]
+run = "gofmt -s -w scripts/registry"
+
+[tasks."scripts:web:format:write"]
+run = "gofmt -s -w scripts/web"
+
+[tasks."scripts:hooks:format:check"]
+run = """
+unformatted=$(gofmt -s -l scripts/hooks)
+if [ -n "$unformatted" ]; then
+  echo "$unformatted"
+  exit 1
+fi
+"""
+
+[tasks."scripts:registry:format:check"]
+run = """
+unformatted=$(gofmt -s -l scripts/registry)
+if [ -n "$unformatted" ]; then
+  echo "$unformatted"
+  exit 1
+fi
+"""
+
+[tasks."scripts:web:format:check"]
+run = """
+unformatted=$(gofmt -s -l scripts/web)
+if [ -n "$unformatted" ]; then
+  echo "$unformatted"
+  exit 1
+fi
+"""
+
+[tasks."format:write"]
+depends = [
+  "repo:format:write",
+  "scripts:hooks:format:write",
+  "scripts:registry:format:write",
+  "scripts:web:format:write",
+]
+
+[tasks."format:check"]
+depends = [
+  "repo:format:check",
+  "scripts:hooks:format:check",
+  "scripts:registry:format:check",
+  "scripts:web:format:check",
+]
+
+[tasks."docs:markdown-delimiters:lint"]
+run = "go -C scripts/hooks run . markdown-delimiters"
+
+[tasks."docs:markdown-hyperlinks:lint"]
+run = "go -C scripts/hooks run . markdown-hyperlinks"
+
+[tasks."docs:markdown-index:lint"]
+run = "go -C scripts/hooks run . markdown-index"
+
+[tasks."repo:cjk:lint"]
+run = "go -C scripts/hooks run . cjk"
+
+[tasks."repo:branch-name:lint"]
+run = "go -C scripts/hooks run . branch-name"
+
+[tasks."repo:gitleaks:lint"]
+run = "gitleaks git --staged --config .gitleaks.toml --redact --no-banner"
+
+[tasks."repo:secret:check"]
+run = """
+range=HEAD
+if git cat-file -e "${BASE_SHA:-}^{commit}" 2>/dev/null; then
+  range="$BASE_SHA..HEAD"
+fi
+gitleaks git --log-opts="$range" --config .gitleaks.toml --redact --no-banner
+"""
+
+[tasks.lint]
+depends = [
+  "web:lint",
+  "registry:lint",
+  "scripts:hooks:lint",
+  "scripts:registry:lint",
+  "scripts:web:lint",
+  "typecheck",
+  "docs:markdown-delimiters:lint",
+  "docs:markdown-hyperlinks:lint",
+  "docs:markdown-index:lint",
+  "repo:cjk:lint",
+]
+
+[tasks.test]
+run = [
+  { tasks = ["scripts:hooks:test", "scripts:registry:test", "scripts:web:test", "registry:build"] },
+  { tasks = ["registry:validate", "registry:test"] },
+]
+
+[tasks."scripts:hooks:audit"]
+dir = "scripts/hooks"
+run = ["go mod verify", "govulncheck ./..."]
+
+[tasks."scripts:registry:audit"]
+dir = "scripts/registry"
+run = ["go mod verify", "govulncheck ./..."]
+
+[tasks."scripts:web:audit"]
+dir = "scripts/web"
+run = ["go mod verify", "govulncheck ./..."]
+
+[tasks."repo:dependencies:audit"]
+run = "pnpm audit"
+
+[tasks.audit]
+depends = ["scripts:hooks:audit", "scripts:registry:audit", "scripts:web:audit", "repo:dependencies:audit"]
+
+[tasks.check]
+depends = ["format:check", "lint", "test", "audit"]
+
+[tasks.build]
+run = [{ task = "registry:build" }, { tasks = ["registry:validate", "web:build"] }, { task = "web:validate" }]
+
+[tasks."deploy:check"]
+depends = ["build"]
+run = "pnpm exec wrangler deploy --dry-run"
+
+[tasks.deploy]
+run = "pnpm exec wrangler deploy"

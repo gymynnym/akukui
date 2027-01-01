@@ -1,0 +1,21 @@
+---
+title: Command
+description: 名前を入力してコマンドを絞り込みます。矢印キーで選択し、Enter キーで実行します。無効なコマンドは表示されますが実行できません。
+---
+
+import CommandExample from '../../../../components/docs/examples/CommandExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+名前を入力してコマンドを絞り込みます。矢印キーで選択し、Enter キーで実行します。無効なコマンドは表示されますが実行できません。
+
+<CommandExample />
+
+各項目に一意の `value` と表示名の `label` を指定します。`shortcut` はショートカットのヒントを表示します。キー操作はアプリで登録します。
+
+React と Svelte は選択した値を `onAction` に渡します。Astro では親要素に伝播する `action` イベントの `event.detail` から値を取得します。検索結果がない場合のメッセージは `empty` で指定します。
+
+## インストール
+
+<ComponentInstall component="command" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を一度だけ読み込みます。

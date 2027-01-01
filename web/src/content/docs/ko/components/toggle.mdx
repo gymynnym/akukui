@@ -1,0 +1,23 @@
+---
+title: Toggle
+description: 눌림과 해제 두 상태를 전환하는 버튼입니다.
+---
+
+import ToggleExample from '../../../../components/docs/examples/ToggleExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+눌림과 해제 두 상태를 전환하는 버튼입니다.
+
+<ToggleExample />
+
+## 설치
+
+<ComponentInstall component="toggle" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+테두리가 있는 컨트롤에는 `variant="outline"`을 지정하고, 툴바 토글에는 `variant`를 생략합니다. `size`는 `sm`, `default`, `lg`를 지원합니다.
+
+React는 Base UI Toggle(`pressed`, `defaultPressed`, `onPressedChange`)을 감쌉니다. Astro는 버튼을 누를 때마다 `aria-pressed`를 전환하며 Svelte에서는 `bind:pressed`를 지원합니다.

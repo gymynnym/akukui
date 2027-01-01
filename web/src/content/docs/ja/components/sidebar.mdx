@@ -1,0 +1,27 @@
+---
+title: Sidebar
+description: メニューをアイコンに折りたたむか、非表示にします。モバイルではページの上に開きます。
+---
+
+import SidebarExample from '../../../../components/docs/examples/SidebarExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+メニューをアイコンに折りたたむか、非表示にします。モバイルではページの上に開きます。
+
+<SidebarExample />
+
+## インストール
+
+<ComponentInstall component="sidebar" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を一度だけ読み込みます。
+
+## 構成
+
+メニューボタンは Sidebar に含まれます。React では同じファイルから `SidebarProvider`、`Sidebar`、`SidebarMenuButton`、`SidebarTrigger`、`SidebarInset` をインポートします。`useSidebar()` でデスクトップとモバイルの開閉状態を個別に制御します。
+
+Astro と Svelte では `groups` の各項目に `value` と `label` を指定します。`href`、`badge`、`disabled` は任意です。`header`、`footer`、`toolbar`、`inset` で領域を構成します。アイコンには Astro の `icon-{value}` スロットまたは Svelte の `icon` スニペットを使用します。
+
+- `collapsible` は `offcanvas`（既定）、`icon`、`none` に対応します。
+- `variant` は `sidebar`、`floating`、`inset` に対応します。右側に配置するには `side="right"` を指定します。
+- Ctrl+B または ⌘B で切り替えます。モバイルでは Esc で閉じます。

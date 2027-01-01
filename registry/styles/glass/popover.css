@@ -1,0 +1,91 @@
+@layer components {
+  @media (prefers-reduced-motion: no-preference) {
+    [data-akukui='glass'][data-slot='popover-content'] {
+      --popover-offset-x: 0px;
+      --popover-offset-y: 0px;
+      animation: var(--popover-motion), var(--popover-fade);
+    }
+
+    [data-akukui='glass'][data-slot='popover-content']:has(> [data-slot='popover-surface']) {
+      animation: var(--popover-motion);
+    }
+
+    [data-akukui='glass'][data-slot='popover-content']
+      > :is([data-slot='popover-body'], [data-slot='popover-outline']),
+    [data-akukui='glass'][data-slot='popover-content']:is([data-closed], [data-ending-style])
+      > [data-slot='popover-surface'] {
+      animation: var(--popover-fade);
+    }
+
+    [data-akukui='glass'][data-slot='popover-content'][data-side='bottom'] {
+      --popover-offset-y: -6px;
+    }
+
+    [data-akukui='glass'][data-slot='popover-content'][data-side='left'] {
+      --popover-offset-x: 6px;
+    }
+
+    [data-akukui='glass'][data-slot='popover-content'][data-side='right'] {
+      --popover-offset-x: -6px;
+    }
+
+    [data-akukui='glass'][data-slot='popover-content'][data-side='top'] {
+      --popover-offset-y: 6px;
+    }
+
+    [data-akukui='glass'][data-slot='popover-content']:is([data-open], :popover-open) {
+      --popover-timing: 340ms cubic-bezier(0.22, 1.75, 0.4, 1);
+      --popover-motion: aku-glass-popover-open var(--popover-timing);
+      --popover-fade: aku-glass-popover-fade-in var(--popover-timing);
+    }
+
+    [data-akukui='glass'][data-slot='popover-content']:is([data-open], :popover-open)
+      > [data-slot='popover-surface'] {
+      animation: aku-glass-popover-tint-in var(--popover-timing);
+    }
+
+    [data-akukui='glass'][data-slot='popover-content']:is([data-closed], [data-ending-style]) {
+      --popover-timing: 180ms cubic-bezier(0.4, 0, 0.75, 1) both;
+      --popover-motion: aku-glass-popover-close var(--popover-timing);
+      --popover-fade: aku-glass-popover-fade-out var(--popover-timing);
+    }
+
+    @keyframes aku-glass-popover-open {
+      from {
+        transform: translate(var(--popover-offset-x), var(--popover-offset-y)) scale(0.94);
+      }
+
+      to {
+        transform: none;
+      }
+    }
+
+    @keyframes aku-glass-popover-close {
+      from {
+        transform: none;
+      }
+
+      to {
+        transform: translate(var(--popover-offset-x), var(--popover-offset-y)) scale(0.96);
+      }
+    }
+
+    @keyframes aku-glass-popover-fade-in {
+      from {
+        opacity: 0;
+      }
+    }
+
+    @keyframes aku-glass-popover-fade-out {
+      to {
+        opacity: 0;
+      }
+    }
+
+    @keyframes aku-glass-popover-tint-in {
+      from {
+        background-color: transparent;
+      }
+    }
+  }
+}

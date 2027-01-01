@@ -1,0 +1,370 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+type ComponentName =
+  | 'alert'
+  | 'button-group'
+  | 'checkbox'
+  | 'input'
+  | 'input-group'
+  | 'kbd'
+  | 'label'
+  | 'progress'
+  | 'separator'
+  | 'skeleton'
+  | 'switch'
+  | 'textarea'
+
+interface Props {
+  component: ComponentName
+}
+
+const { component } = Astro.props
+
+const config: Record<ComponentName, { imports?: string[]; markup: string; reactMarkup?: string }> = {
+  alert: {
+    markup: `<div class="flex w-full max-w-md flex-col gap-3">
+  <Alert>
+    <h4>Heads up</h4>
+    <p>Import src/akukui.css once in your layout to apply component tokens.</p>
+  </Alert>
+  <Alert variant="destructive">
+    <h4>Build failed</h4>
+    <p>Check the component manifest before publishing changes.</p>
+  </Alert>
+</div>`,
+  },
+  'button-group': {
+    imports: ['button-group', 'button'],
+    markup: `<div class="flex flex-col items-center gap-4">
+  <ButtonGroup aria-label="View controls">
+    <Button variant="outline">List</Button>
+    <Button variant="outline">Board</Button>
+    <Button variant="outline">Timeline</Button>
+  </ButtonGroup>
+  <ButtonGroup aria-label="Toolbar actions">
+    <ButtonGroup>
+      <Button variant="outline" size="sm">Undo</Button>
+      <Button variant="outline" size="sm">Redo</Button>
+    </ButtonGroup>
+    <ButtonGroup>
+      <Button size="sm">Publish</Button>
+      <Button size="sm" variant="destructive">Delete</Button>
+    </ButtonGroup>
+  </ButtonGroup>
+</div>`,
+  },
+  checkbox: {
+    imports: ['checkbox', 'label'],
+    markup: `<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2">
+    <Checkbox id="terms" checked />
+    <Label for="terms">Accept terms and conditions</Label>
+  </div>
+  <div class="flex items-center gap-2">
+    <Checkbox id="updates" disabled />
+    <Label for="updates">Disabled option</Label>
+  </div>
+</div>`,
+    reactMarkup: `<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2">
+    <Checkbox id="terms" defaultChecked />
+    <Label for="terms">Accept terms and conditions</Label>
+  </div>
+  <div class="flex items-center gap-2">
+    <Checkbox id="updates" disabled />
+    <Label for="updates">Disabled option</Label>
+  </div>
+</div>`,
+  },
+  input: {
+    imports: ['input', 'label'],
+    markup: `<div class="flex w-full max-w-sm flex-col gap-3">
+  <div class="flex flex-col gap-1.5">
+    <Label for="email">Email</Label>
+    <Input id="email" type="email" placeholder="you@example.com" />
+  </div>
+  <Input size="sm" placeholder="Small input" />
+  <Input disabled placeholder="Disabled input" />
+</div>`,
+  },
+  'input-group': {
+    imports: ['input-group', 'input', 'button', 'kbd', 'textarea'],
+    markup: `<div class="flex w-full max-w-sm flex-col gap-3">
+  <InputGroup>
+    <span data-slot="input-group-addon">https://</span>
+    <Input placeholder="ui.akuk.in" aria-label="Site domain" />
+    <span data-slot="input-group-addon"><Kbd>Enter</Kbd></span>
+  </InputGroup>
+  <InputGroup>
+    <Input type="search" placeholder="Search components..." aria-label="Search components" />
+    <span data-slot="input-group-addon">
+      <Button size="sm" variant="outline">Search</Button>
+    </span>
+  </InputGroup>
+  <InputGroup>
+    <Textarea rows={3} placeholder="Write a message..." aria-label="Message" />
+    <div data-slot="input-group-addon" data-align="block-end">
+      <span>Markdown supported</span>
+      <Button size="sm">Send</Button>
+    </div>
+  </InputGroup>
+</div>`,
+  },
+  kbd: {
+    markup: `<div class="flex items-center gap-1.5">
+  <Kbd>Cmd</Kbd>
+  <Kbd>K</Kbd>
+</div>`,
+  },
+  label: {
+    imports: ['label', 'input'],
+    markup: `<div class="flex w-full max-w-sm flex-col gap-1.5">
+  <Label for="username">Username</Label>
+  <Input id="username" placeholder="akukui" />
+</div>`,
+  },
+  progress: {
+    markup: `<div class="flex w-full max-w-sm flex-col gap-4">
+  <Progress value={60} aria-label="Upload progress" />
+  <Progress value={100} aria-label="Completed progress" />
+</div>`,
+  },
+  separator: {
+    markup: `<div class="w-full max-w-sm">
+  <div class="flex flex-col gap-1">
+    <h4 class="m-0 text-sm font-medium">akukui</h4>
+    <p class="m-0 text-sm text-[var(--sl-color-gray-3)]">Multi-framework component registry.</p>
+  </div>
+  <Separator class="my-4" />
+  <div class="flex h-5 items-center gap-4 text-sm">
+    <span>React</span>
+    <Separator orientation="vertical" />
+    <span>Astro</span>
+    <Separator orientation="vertical" />
+    <span>Svelte</span>
+  </div>
+</div>`,
+  },
+  skeleton: {
+    markup: `<div class="flex w-full max-w-sm items-center gap-3">
+  <Skeleton class="size-10 shrink-0 rounded-full" />
+  <div class="flex flex-1 flex-col gap-2">
+    <Skeleton class="h-4 w-3/4" />
+    <Skeleton class="h-3.5 w-1/2" />
+  </div>
+</div>`,
+  },
+  switch: {
+    imports: ['switch', 'label'],
+    markup: `<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2.5">
+    <Switch id="notifications" checked />
+    <Label for="notifications">Enable notifications</Label>
+  </div>
+  <div class="flex items-center gap-2.5">
+    <Switch id="compact" size="sm" />
+    <Label for="compact">Compact mode</Label>
+  </div>
+</div>`,
+    reactMarkup: `<div class="flex flex-col gap-3">
+  <div class="flex items-center gap-2.5">
+    <Switch id="notifications" defaultChecked />
+    <Label for="notifications">Enable notifications</Label>
+  </div>
+  <div class="flex items-center gap-2.5">
+    <Switch id="compact" size="sm" />
+    <Label for="compact">Compact mode</Label>
+  </div>
+</div>`,
+  },
+  textarea: {
+    imports: ['textarea', 'label'],
+    markup: `<div class="flex w-full max-w-sm flex-col gap-1.5">
+  <Label for="message">Message</Label>
+  <Textarea id="message" rows={4} placeholder="Write a short note..." />
+</div>`,
+  },
+}
+
+const current = config[component]
+const required = current.imports ?? [component]
+const sets = styleSets(required)
+---
+
+<Example
+  component={component}
+  example={component}
+  imports={current.imports}
+  markup={current.markup}
+  reactMarkup={current.reactMarkup}
+>
+  {sets.map(({ style: { id }, components }) => {
+    const Alert = components.alert
+    const Button = components.button
+    const ButtonGroup = components['button-group']
+    const Checkbox = components.checkbox
+    const Input = components.input
+    const InputGroup = components['input-group']
+    const Kbd = components.kbd
+    const Label = components.label
+    const Progress = components.progress
+    const Separator = components.separator
+    const Skeleton = components.skeleton
+    const Switch = components.switch
+    const Textarea = components.textarea
+    return (
+      <div data-preview-style={id}>
+        <div class="preview">
+          {component === 'alert' && (
+            <div class="flex w-full max-w-md flex-col gap-3">
+              <Alert>
+                <h4>Heads up</h4>
+                <p>Import src/akukui.css once in your layout to apply component tokens.</p>
+              </Alert>
+              <Alert variant="destructive">
+                <h4>Build failed</h4>
+                <p>Check the component manifest before publishing changes.</p>
+              </Alert>
+            </div>
+          )}
+          {component === 'button-group' && (
+            <div class="flex flex-col items-center gap-4">
+              <ButtonGroup aria-label="View controls">
+                <Button variant="outline">List</Button>
+                <Button variant="outline">Board</Button>
+                <Button variant="outline">Timeline</Button>
+              </ButtonGroup>
+              <ButtonGroup aria-label="Toolbar actions">
+                <ButtonGroup>
+                  <Button variant="outline" size="sm">
+                    Undo
+                  </Button>
+                  <Button variant="outline" size="sm">
+                    Redo
+                  </Button>
+                </ButtonGroup>
+                <ButtonGroup>
+                  <Button size="sm">Publish</Button>
+                  <Button size="sm" variant="destructive">
+                    Delete
+                  </Button>
+                </ButtonGroup>
+              </ButtonGroup>
+            </div>
+          )}
+          {component === 'checkbox' && (
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-2">
+                <Checkbox id={`preview-terms-${id}`} checked />
+                <Label for={`preview-terms-${id}`}>Accept terms and conditions</Label>
+              </div>
+              <div class="flex items-center gap-2">
+                <Checkbox id={`preview-updates-${id}`} disabled />
+                <Label for={`preview-updates-${id}`}>Disabled option</Label>
+              </div>
+            </div>
+          )}
+          {component === 'input' && (
+            <div class="flex w-full max-w-sm flex-col gap-3">
+              <div class="flex flex-col gap-1.5">
+                <Label for={`preview-email-${id}`}>Email</Label>
+                <Input id={`preview-email-${id}`} type="email" placeholder="you@example.com" />
+              </div>
+              <Input size="sm" placeholder="Small input" />
+              <Input disabled placeholder="Disabled input" />
+            </div>
+          )}
+          {component === 'input-group' && (
+            <div class="flex w-full max-w-sm flex-col gap-3">
+              <InputGroup>
+                <span data-slot="input-group-addon">https://</span>
+                <Input placeholder="ui.akuk.in" aria-label="Site domain" />
+                <span data-slot="input-group-addon">
+                  <Kbd>Enter</Kbd>
+                </span>
+              </InputGroup>
+              <InputGroup>
+                <Input type="search" placeholder="Search components..." aria-label="Search components" />
+                <span data-slot="input-group-addon">
+                  <Button size="sm" variant="outline">
+                    Search
+                  </Button>
+                </span>
+              </InputGroup>
+              <InputGroup>
+                <Textarea rows={3} placeholder="Write a message..." aria-label="Message" />
+                <div data-slot="input-group-addon" data-align="block-end">
+                  <span>Markdown supported</span>
+                  <Button size="sm">Send</Button>
+                </div>
+              </InputGroup>
+            </div>
+          )}
+          {component === 'kbd' && (
+            <div class="flex items-center gap-1.5">
+              <Kbd>Cmd</Kbd>
+              <Kbd>K</Kbd>
+            </div>
+          )}
+          {component === 'label' && (
+            <div class="flex w-full max-w-sm flex-col gap-1.5">
+              <Label for={`preview-username-${id}`}>Username</Label>
+              <Input id={`preview-username-${id}`} placeholder="akukui" />
+            </div>
+          )}
+          {component === 'progress' && (
+            <div class="flex w-full max-w-sm flex-col gap-4">
+              <Progress value={60} aria-label="Upload progress" />
+              <Progress value={100} aria-label="Completed progress" />
+            </div>
+          )}
+          {component === 'separator' && (
+            <div class="w-full max-w-sm">
+              <div class="flex flex-col gap-1">
+                <h4 class="m-0 text-sm font-medium">akukui</h4>
+                <p class="m-0 text-sm text-[var(--sl-color-gray-3)]">Multi-framework component registry.</p>
+              </div>
+              <Separator class="my-4" />
+              <div class="flex h-5 items-center gap-4 text-sm">
+                <span>React</span>
+                <Separator orientation="vertical" />
+                <span>Astro</span>
+                <Separator orientation="vertical" />
+                <span>Svelte</span>
+              </div>
+            </div>
+          )}
+          {component === 'skeleton' && (
+            <div class="flex w-full max-w-sm items-center gap-3">
+              <Skeleton class="size-10 shrink-0 rounded-full" />
+              <div class="flex flex-1 flex-col gap-2">
+                <Skeleton class="h-4 w-3/4" />
+                <Skeleton class="h-3.5 w-1/2" />
+              </div>
+            </div>
+          )}
+          {component === 'switch' && (
+            <div class="flex flex-col gap-3">
+              <div class="flex items-center gap-2.5">
+                <Switch id={`preview-notifications-${id}`} checked />
+                <Label for={`preview-notifications-${id}`}>Enable notifications</Label>
+              </div>
+              <div class="flex items-center gap-2.5">
+                <Switch id={`preview-compact-${id}`} size="sm" />
+                <Label for={`preview-compact-${id}`}>Compact mode</Label>
+              </div>
+            </div>
+          )}
+          {component === 'textarea' && (
+            <div class="flex w-full max-w-sm flex-col gap-1.5">
+              <Label for={`preview-message-${id}`}>Message</Label>
+              <Textarea id={`preview-message-${id}`} rows={4} placeholder="Write a short note..." />
+            </div>
+          )}
+        </div>
+      </div>
+    )
+  })}
+</Example>

@@ -1,0 +1,383 @@
+{
+  "name": "akukui",
+  "homepage": "https://ui.akuk.in",
+  "items": [
+    {
+      "name": "button",
+      "title": "Button",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/button.astro",
+          "type": "registry:file",
+          "target": "@ui/button.astro"
+        }
+      ]
+    },
+    {
+      "name": "alert",
+      "title": "Alert",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/alert.astro",
+          "type": "registry:file",
+          "target": "@ui/alert.astro"
+        }
+      ]
+    },
+    {
+      "name": "badge",
+      "title": "Badge",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/badge.astro",
+          "type": "registry:file",
+          "target": "@ui/badge.astro"
+        }
+      ]
+    },
+    {
+      "name": "button-group",
+      "title": "Button Group",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/button-group.astro",
+          "type": "registry:file",
+          "target": "@ui/button-group.astro"
+        }
+      ]
+    },
+    {
+      "name": "card",
+      "title": "Card",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/card.astro",
+          "type": "registry:file",
+          "target": "@ui/card.astro"
+        }
+      ]
+    },
+    {
+      "name": "checkbox",
+      "title": "Checkbox",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/checkbox.astro",
+          "type": "registry:file",
+          "target": "@ui/checkbox.astro"
+        }
+      ]
+    },
+    {
+      "name": "input",
+      "title": "Input",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/input.astro",
+          "type": "registry:file",
+          "target": "@ui/input.astro"
+        }
+      ]
+    },
+    {
+      "name": "input-group",
+      "title": "Input Group",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/input-group.astro",
+          "type": "registry:file",
+          "target": "@ui/input-group.astro"
+        }
+      ]
+    },
+    {
+      "name": "kbd",
+      "title": "Kbd",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/kbd.astro",
+          "type": "registry:file",
+          "target": "@ui/kbd.astro"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "title": "Label",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/label.astro",
+          "type": "registry:file",
+          "target": "@ui/label.astro"
+        }
+      ]
+    },
+    {
+      "name": "progress",
+      "title": "Progress",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/progress.astro",
+          "type": "registry:file",
+          "target": "@ui/progress.astro"
+        }
+      ]
+    },
+    {
+      "name": "separator",
+      "title": "Separator",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/separator.astro",
+          "type": "registry:file",
+          "target": "@ui/separator.astro"
+        }
+      ]
+    },
+    {
+      "name": "skeleton",
+      "title": "Skeleton",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/skeleton.astro",
+          "type": "registry:file",
+          "target": "@ui/skeleton.astro"
+        }
+      ]
+    },
+    {
+      "name": "slider",
+      "title": "Slider",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/slider.astro",
+          "type": "registry:file",
+          "target": "@ui/slider.astro"
+        }
+      ]
+    },
+    {
+      "name": "switch",
+      "title": "Switch",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/switch.astro",
+          "type": "registry:file",
+          "target": "@ui/switch.astro"
+        }
+      ]
+    },
+    {
+      "name": "textarea",
+      "title": "Textarea",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/textarea.astro",
+          "type": "registry:file",
+          "target": "@ui/textarea.astro"
+        }
+      ]
+    },
+    {
+      "name": "toggle",
+      "title": "Toggle",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/toggle.astro",
+          "type": "registry:file",
+          "target": "@ui/toggle.astro"
+        }
+      ]
+    },
+    {
+      "name": "combobox",
+      "title": "Combobox",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/combobox.astro",
+          "type": "registry:file",
+          "target": "@ui/combobox.astro"
+        }
+      ]
+    },
+    {
+      "name": "command",
+      "title": "Command",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/command.astro",
+          "type": "registry:file",
+          "target": "@ui/command.astro"
+        }
+      ]
+    },
+    {
+      "name": "context-menu",
+      "title": "Context Menu",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/context-menu.astro",
+          "type": "registry:file",
+          "target": "@ui/context-menu.astro"
+        }
+      ]
+    },
+    {
+      "name": "dialog",
+      "title": "Dialog",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/dialog.astro",
+          "type": "registry:file",
+          "target": "@ui/dialog.astro"
+        }
+      ]
+    },
+    {
+      "name": "dropdown-menu",
+      "title": "Dropdown Menu",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/dropdown-menu.astro",
+          "type": "registry:file",
+          "target": "@ui/dropdown-menu.astro"
+        }
+      ]
+    },
+    {
+      "name": "hover-card",
+      "title": "Hover Card",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/hover-card.astro",
+          "type": "registry:file",
+          "target": "@ui/hover-card.astro"
+        }
+      ]
+    },
+    {
+      "name": "popover",
+      "title": "Popover",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/popover.astro",
+          "type": "registry:file",
+          "target": "@ui/popover.astro"
+        }
+      ]
+    },
+    {
+      "name": "select",
+      "title": "Select",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/select.astro",
+          "type": "registry:file",
+          "target": "@ui/select.astro"
+        }
+      ]
+    },
+    {
+      "name": "sidebar",
+      "title": "Sidebar",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/sidebar.astro",
+          "type": "registry:file",
+          "target": "@ui/sidebar.astro"
+        }
+      ]
+    },
+    {
+      "name": "tabs",
+      "title": "Tabs",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/tabs.astro",
+          "type": "registry:file",
+          "target": "@ui/tabs.astro"
+        }
+      ]
+    },
+    {
+      "name": "toggle-group",
+      "title": "Toggle Group",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/toggle-group.astro",
+          "type": "registry:file",
+          "target": "@ui/toggle-group.astro"
+        }
+      ]
+    },
+    {
+      "name": "tooltip",
+      "title": "Tooltip",
+      "type": "registry:component",
+      "registryDependencies": ["./theme.json"],
+      "files": [
+        {
+          "path": "components/tooltip.astro",
+          "type": "registry:file",
+          "target": "@ui/tooltip.astro"
+        }
+      ]
+    }
+  ]
+}

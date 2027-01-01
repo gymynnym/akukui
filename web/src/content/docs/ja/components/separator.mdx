@@ -1,0 +1,23 @@
+---
+title: Separator
+description: 関連するコンテンツを視覚的およびセマンティックに区切ります。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+関連するコンテンツを視覚的およびセマンティックに区切ります。
+
+<ComponentExample component="separator" />
+
+## インストール
+
+<ComponentInstall component="separator" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+Separator はデフォルトで `orientation="horizontal"` と `role="separator"` を設定します。インライン項目を区切る場合は flex コンテナ内で `orientation="vertical"` を指定します。
+
+純粋な装飾用の区切り線には `role="none"` を渡してください。

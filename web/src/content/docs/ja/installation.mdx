@@ -1,0 +1,34 @@
+---
+title: インストール
+description: React、Astro、Svelte プロジェクトに必要なコンポーネントのソースを直接インストールします。
+---
+
+import InstallCommand from '../../../components/docs/InstallCommand.astro'
+import { styles } from '../../../components/docs/styles'
+
+必要なコンポーネントのソースファイルだけをプロジェクトへ直接インストールします。
+
+## プロジェクトの準備
+
+TypeScript と Tailwind CSS v4 の環境から始めます。プロジェクトに `components.json` がまだない場合は、利用するフレームワークに合わせて CLI を初期化します。
+
+<InstallCommand frameworks={styles[0].frameworks} args="init" framed />
+
+`components.json` の UI エイリアスを確認してください。CLI はそのディレクトリにコンポーネントファイルを配置します。
+
+## コンポーネントを追加
+
+コンポーネントページを開き、フレームワークとパッケージマネージャーに合ったインストールコマンドをコピーして実行します。各スタイルは対応コンポーネントごとに独立したソースを提供し、React 版は必要なランタイム依存パッケージを宣言します。
+
+スタイル全体のプリセットやトークンのカスタマイズが必要な場合は **create** ページからプロジェクト向けの CLI インストールコマンドをコピーして実行できます。
+
+## テーマを読み込む
+
+コンポーネントをインストールすると `src/akukui.css` にテーマファイルが配置されます。グローバルスタイルシートから相対パスに合わせて読み込んでください。
+
+```css
+@import 'tailwindcss';
+@import './akukui.css';
+```
+
+スタイルを切り替える前に既存の差分を確認してください。すべてのスタイルが同じパスにファイルを配置します。

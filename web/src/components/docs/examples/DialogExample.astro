@@ -1,0 +1,22 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['dialog'])
+---
+
+<Example
+  component="dialog"
+  example="dialog"
+  markup={`<Dialog label="Open dialog" title="Project settings">Changes are saved automatically.</Dialog>`}
+>
+  {sets.map(({ style: { id }, components: { dialog: Dialog } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <Dialog label="Open dialog" title="Project settings">
+          Changes are saved automatically.
+        </Dialog>
+      </div>
+    </div>
+  ))}
+</Example>

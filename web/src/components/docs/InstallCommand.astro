@@ -1,0 +1,40 @@
+---
+import { Code } from 'astro:components'
+import { codeThemes } from '../../styles/code-themes'
+import SyncedTabs from './SyncedTabs.astro'
+import { cliCommand, frameworkCodeClass, labels, packageManagers, type Framework } from './styles'
+
+interface Props {
+  frameworks: Framework[]
+  args: string | ((framework: Framework) => string)
+  framed?: boolean
+}
+
+const { frameworks, args, framed = false } = Astro.props
+const resolveArgs = (framework: Framework) => (typeof args === 'function' ? args(framework) : args)
+const frameworkTabs = frameworks.map((framework) => ({ label: labels[framework], icon: framework }))
+const managerTabs = packageManagers.map(({ id, label }) => ({ label, icon: id }))
+---
+
+<div
+  class:list={[
+    frameworkCodeClass,
+    "[&>akukui-tabs>.tablist-wrapper]:-mx-3 [&>akukui-tabs>.tablist-wrapper]:border-b [&>akukui-tabs>.tablist-wrapper]:border-[var(--sl-color-hairline)] [&>akukui-tabs>.tablist-wrapper]:px-3 [&_[data-sync-key='package-manager']>.tablist-wrapper]:me-9",
+    framed && 'mt-4 overflow-hidden rounded-xl border border-[var(--sl-color-hairline)]',
+  ]}
+  data-pagefind-ignore
+>
+  <SyncedTabs syncKey="framework" tabs={frameworkTabs}>
+    {frameworks.map((framework, frameworkIndex) => (
+      <Fragment slot={`panel-${frameworkIndex}`}>
+        <SyncedTabs syncKey="package-manager" tabs={managerTabs}>
+          {packageManagers.map(({ run }, managerIndex) => (
+            <Fragment slot={`panel-${managerIndex}`}>
+              <Code code={cliCommand(framework, run, resolveArgs(framework))} lang="sh" themes={codeThemes} />
+            </Fragment>
+          ))}
+        </SyncedTabs>
+      </Fragment>
+    ))}
+  </SyncedTabs>
+</div>

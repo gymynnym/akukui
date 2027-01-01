@@ -1,0 +1,10 @@
+---
+import HomePage from '../components/home/HomePage.astro'
+import { supportedLocales, resolveLocale } from '../locales'
+
+export function getStaticPaths() {
+  return supportedLocales.map((locale) => ({ params: { locale } }))
+}
+---
+
+<HomePage locale={resolveLocale(Astro.params.locale)} />

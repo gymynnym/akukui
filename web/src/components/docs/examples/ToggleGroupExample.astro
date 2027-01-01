@@ -1,0 +1,29 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['toggle-group'])
+---
+
+<Example
+  component="toggle-group"
+  example="toggle-group"
+  markup={`<ToggleGroup label="Alignment" variant="outline" spacing={0} items={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} />`}
+>
+  {sets.map(({ style: { id }, components: { 'toggle-group': ToggleGroup } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <ToggleGroup
+          label="Alignment"
+          variant="outline"
+          spacing={0}
+          items={[
+            { value: 'left', label: 'Left' },
+            { value: 'center', label: 'Center' },
+            { value: 'right', label: 'Right' },
+          ]}
+        />
+      </div>
+    </div>
+  ))}
+</Example>

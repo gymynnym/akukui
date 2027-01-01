@@ -1,0 +1,47 @@
+{
+  "name": "akukui",
+  "homepage": "https://ui.akuk.in",
+  "items": [
+    {
+      "name": "starlight",
+      "title": "Starlight",
+      "type": "registry:component",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/starlight.astro",
+          "target": "@ui/starlight.astro",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/starlight.css",
+          "target": "@ui/starlight.css",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
+      "name": "wave",
+      "title": "Wave",
+      "type": "registry:component",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/wave.astro",
+          "target": "@ui/wave.astro",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/wave.css",
+          "target": "@ui/wave.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/wave-renderer.ts",
+          "target": "@ui/wave-renderer.ts",
+          "type": "registry:file"
+        }
+      ]
+    }
+  ]
+}

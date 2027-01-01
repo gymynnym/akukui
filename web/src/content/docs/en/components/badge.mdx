@@ -1,0 +1,29 @@
+---
+title: Badge
+description: Label a post, topic or project status.
+---
+
+import BlogExample from '../../../../components/docs/examples/BlogExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Label a post, topic or project status.
+
+<BlogExample component="badge" />
+
+## Installation
+
+<ComponentInstall component="badge" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Use `default` for a featured label, `outline` for a topic or `secondary` for supporting information. Include a text label so the meaning is clear without color. Use `destructive` for warnings, `ghost` for labels without a background and `link` to emphasize a link.
+
+Badge renders a span by default. Wrap it in a link to navigate to a topic. In React, you can also pass a link to the Base UI `render` prop.
+
+```tsx
+<Badge variant="outline" render={<a href="/topics/astro/" />}>
+  Astro
+</Badge>
+```

@@ -1,0 +1,78 @@
+locale.label: 日本語
+sidebar.gettingStarted: はじめに
+sidebar.components: コンポーネント
+sidebar.effects: エフェクト
+nav.main: メインナビゲーション
+footer.relatedSites: 関連サイト
+theme.darkMode: ダークモード
+search.trigger: Search...
+search.title: ドキュメント検索
+search.placeholder: ドキュメントを検索...
+search.close: 検索を閉じる
+search.searching: 検索中...
+search.empty: 結果が見つかりませんでした。
+search.results: 検索結果
+search.navigate: 移動
+search.open: 開く
+tabs.framework: フレームワーク
+tabs.package-manager: パッケージマネージャー
+code.copy: コードをコピー
+code.copied: コードをコピーしました
+code.copyError: コピーに失敗しました。手動で選択してコピーしてください。
+code.view: コードを表示
+code.hide: コードを隠す
+install.source: コンポーネントソース
+style.pickerLabel: スタイル
+style.unavailable: このスタイルではこのコンポーネントを利用できません。
+style.basic.description: ニュートラルな配色とミディアムウェイトのラベル、柔らかな角丸を備えたスタイルです。
+style.glass.description: ニュートラルなサーフェス、青のプライマリアクション、控えめな背景ぼかしを組み合わせたスタイルです。
+style.tactile.description: ハイライトのある立体サーフェス、くぼみのある入力欄、スプリングの押下フィードバックを備えたスタイルです。
+create.title: Create
+create.customize: カスタマイズ
+create.framework: フレームワーク
+create.style: スタイル
+create.baseColor: ベースカラー
+create.primaryColor: プライマリカラー
+create.radius: 角丸
+create.iconLibrary: アイコンライブラリ
+create.option.default: デフォルト
+create.randomize: 構成をランダム選択
+create.reset: デフォルトに戻す
+create.copyCommand: Copy Command
+create.copied: コピー済み
+create.dialog.title: レジストリプリセットをインストール
+create.dialog.description: フレームワーク向けの CLI コマンドを実行し、必要に応じてトークン上書きを適用します。
+create.dialog.close: ダイアログを閉じる
+create.dialog.registryCommand: レジストリインストールコマンド
+create.dialog.themeCss: テーマトークン上書き (src/akukui.css)
+create.dialog.themeCssHint: src/akukui.css を読み込んだ後に貼り付けて選択したトークンを適用します。
+create.dialog.themeCssDefault: スタイルのデフォルトを使用中です。カラーまたは角丸を変更すると上書き CSS が生成されます。
+create.dialog.iconPackage: アイコンライブラリパッケージ
+create.dialog.presetJson: preset JSON を開く
+create.dialog.copy: コピー
+create.dialog.copyCss: CSS をコピー
+effects.generate: 生成する
+effects.intensity: きらめきの強さ
+effects.still: 停止
+
+sidebar.demo.workspace: ワークスペース
+sidebar.demo.inbox: 受信トレイ
+sidebar.demo.assigned: 自分の担当
+sidebar.demo.starred: スター付き
+sidebar.demo.archive: アーカイブ
+sidebar.demo.teams: チーム
+sidebar.demo.team: サポート
+sidebar.demo.toggle: サイドバーを切り替える
+sidebar.demo.close: サイドバーを閉じる
+sidebar.demo.access: ワークスペースの権限
+sidebar.demo.accessDetail: 新しいメンバーを招待してください
+sidebar.demo.report: 週次レポート
+sidebar.demo.reportDetail: 最新のアクティビティを出力してください
+sidebar.demo.sync: カレンダーの同期
+sidebar.demo.syncDetail: 共有カレンダーを再接続してください
+sidebar.demo.password: パスワードの再設定
+sidebar.demo.passwordDetail: アカウントを復旧しました
+
+home.title: UI コンポーネント
+home.description: React、Astro、Svelte のプロジェクトに UI コンポーネントのソースを直接インストールして編集できます。
+home.start: はじめる

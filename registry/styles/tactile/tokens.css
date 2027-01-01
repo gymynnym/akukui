@@ -1,0 +1,66 @@
+[data-akukui='tactile'] {
+  --aku-background: light-dark(#ffffff, #13161b);
+  --aku-foreground: light-dark(#1f2328, #e7eaee);
+  --aku-card: light-dark(#ffffff, #191c21);
+  --aku-primary: light-dark(#1f6feb, #3d7de1);
+  --aku-primary-foreground: #ffffff;
+  --aku-secondary: light-dark(#f6f8fa, #262a30);
+  --aku-secondary-foreground: light-dark(#25292e, #e7eaee);
+  --aku-muted: light-dark(#f6f8fa, #22252b);
+  --aku-muted-foreground: light-dark(#59636e, #9fa5ae);
+  --aku-accent: light-dark(#eff2f5, #2c3137);
+  --aku-accent-foreground: light-dark(#1f2328, #e7eaee);
+  --aku-destructive: light-dark(#d1242f, #f26a64);
+  --aku-destructive-foreground: #ffffff;
+  --aku-success: light-dark(#1a7f37, #53be70);
+  --aku-border: light-dark(#dfe4e9, #32363c);
+  --aku-input: light-dark(#d1d9e0, #3e4349);
+  --aku-input-bg: light-dark(transparent, color-mix(in oklab, var(--aku-input) 30%, transparent));
+  --aku-outline-bg: light-dark(#ffffff, color-mix(in oklab, var(--aku-input) 30%, transparent));
+  --aku-outline-hover: light-dark(#f6f8fa, color-mix(in oklab, var(--aku-input) 50%, transparent));
+  --aku-ring: light-dark(#0969da, #518be6);
+  --aku-radius-sm: 0.375rem;
+  --aku-radius-md: 0.5rem;
+  --aku-radius-lg: 0.625rem;
+  --aku-ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --aku-ease-in-out: cubic-bezier(0.77, 0, 0.175, 1);
+  --aku-press-scale: 0.975;
+  --aku-press-brightness: 0.96;
+  --aku-press-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --aku-ghost-press-scale: 0.99;
+  --aku-button-highlight: light-dark(rgb(255 255 255 / 0.9), rgb(255 255 255 / 0.07));
+  --aku-button-shade: light-dark(rgb(15 23 42 / 0.05), rgb(0 0 0 / 0.25));
+  --aku-button-drop: light-dark(rgb(15 23 42 / 0.06), rgb(0 0 0 / 0.35));
+  --aku-surface-highlight: light-dark(rgb(255 255 255 / 0.8), rgb(255 255 255 / 0.06));
+  --aku-surface-outline: light-dark(rgb(15 23 42 / 0.1), rgb(255 255 255 / 0.1));
+  --aku-surface-near: light-dark(rgb(15 23 42 / 0.06), rgb(0 0 0 / 0.35));
+  --aku-surface-far: light-dark(rgb(15 23 42 / 0.12), rgb(0 0 0 / 0.55));
+  --aku-well-shadow: light-dark(rgb(15 23 42 / 0.08), rgb(0 0 0 / 0.45));
+  --aku-press-well: light-dark(rgb(15 23 42 / 0.13), rgb(0 0 0 / 0.48));
+  --aku-surface-shade: light-dark(rgb(15 23 42 / 0.025), rgb(0 0 0 / 0.12));
+  --aku-sidebar: light-dark(#f6f8fa, #0e1114);
+  --aku-sidebar-border: light-dark(#dfe4e9, #26292e);
+  --aku-sidebar-accent: light-dark(#eff2f5, #212429);
+  --aku-popover: light-dark(#fff, #1f2329);
+  --aku-switch-thumb: light-dark(var(--aku-background), var(--aku-foreground));
+  --aku-switch-track: light-dark(var(--aku-input), color-mix(in oklab, var(--aku-input) 80%, transparent));
+  --aku-ghost-hover: light-dark(var(--aku-muted), color-mix(in oklab, var(--aku-muted) 50%, transparent));
+  --aku-invalid-ring: light-dark(
+    color-mix(in oklab, var(--aku-destructive) 20%, transparent),
+    color-mix(in oklab, var(--aku-destructive) 40%, transparent)
+  );
+  --aku-radius-xl: 0.875rem;
+  --aku-panel-near: light-dark(rgb(15 23 42 / 0.03), rgb(0 0 0 / 0.15));
+  --aku-panel-far: light-dark(rgb(15 23 42 / 0.05), rgb(0 0 0 / 0.3));
+  --aku-destructive-10: color-mix(in oklab, var(--aku-destructive) 10%, transparent);
+  --aku-destructive-20: color-mix(in oklab, var(--aku-destructive) 20%, transparent);
+  --aku-destructive-30: color-mix(in oklab, var(--aku-destructive) 30%, transparent);
+  --aku-destructive-40: color-mix(in oklab, var(--aku-destructive) 40%, transparent);
+  --aku-success-10: color-mix(in oklab, var(--aku-success) 10%, transparent);
+  --aku-success-20: color-mix(in oklab, var(--aku-success) 20%, transparent);
+  --aku-success-30: color-mix(in oklab, var(--aku-success) 30%, transparent);
+  --aku-success-40: color-mix(in oklab, var(--aku-success) 40%, transparent);
+  --aku-card-shadow-near: light-dark(rgb(15 23 42 / 0.03), transparent);
+  --aku-card-shadow-far: light-dark(rgb(15 23 42 / 0.05), transparent);
+  --aku-card-shadow-dark: light-dark(transparent, rgb(0 0 0 / 0.3));
+}

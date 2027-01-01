@@ -1,0 +1,56 @@
+main h1#_top {
+  margin-top: 0;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.sl-markdown-content :where(h2, h3) {
+  letter-spacing: -0.015em;
+}
+
+.sl-markdown-content :where(p, li):not(.not-content *) {
+  line-height: 1.7;
+}
+
+:lang(ko) :is(h1, h2, h3, p, li) {
+  word-break: keep-all;
+}
+
+.sl-markdown-content :where(a:not(.not-content *)) {
+  text-underline-offset: 0.25em;
+}
+
+.sl-markdown-content :not(pre) > code {
+  padding: 0.125rem 0.25rem;
+  border-radius: 0.25rem;
+  background-color: var(--sl-color-gray-6);
+}
+
+.sl-markdown-content :not(pre) > code:not(:is(h1, h2, h3, h4, h5, h6, [title]) *) {
+  font-size: 0.875rem;
+}
+
+.sl-markdown-content pre.astro-code {
+  margin: 0;
+  overflow-x: auto;
+  border: 1px solid var(--sl-color-hairline);
+  border-radius: 0.625rem;
+  padding: 1rem;
+  background-color: var(--sl-color-gray-6) !important;
+  font: 400 0.875rem/1.75rem var(--__sl-font-mono);
+}
+
+.sl-markdown-content pre.astro-code span {
+  background-color: transparent !important;
+}
+
+[data-theme='dark'] :is(pre.astro-code, pre.astro-code span) {
+  color: var(--shiki-dark) !important;
+}
+
+@media (width < 40rem) {
+  .sl-markdown-content pre.astro-code {
+    line-height: 1.6;
+  }
+}

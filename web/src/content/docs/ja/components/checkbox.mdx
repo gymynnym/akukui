@@ -1,0 +1,23 @@
+---
+title: Checkbox
+description: フォームや設定一覧で二値の選択を切り替えます。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+フォームや設定一覧で二値の選択を切り替えます。
+
+<ComponentExample component="checkbox" />
+
+## インストール
+
+<ComponentInstall component="checkbox" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`id` と `for`（React では `htmlFor`）属性を一致させて `Label` と関連付けます。
+
+React は Base UI Checkbox をラップし、`checked`、`defaultChecked`、`onCheckedChange`、`indeterminate` に対応します。Astro と Svelte はネイティブのチェックボックス入力を描画し、Svelte では `bind:checked` を利用できます。

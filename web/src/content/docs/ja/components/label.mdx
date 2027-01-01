@@ -1,0 +1,21 @@
+---
+title: Label
+description: フォームコントロールに関連付けられたアクセシブルなキャプションを描画します。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+フォームコントロールに関連付けられたアクセシブルなキャプションを描画します。
+
+<ComponentExample component="label" />
+
+## インストール
+
+<ComponentInstall component="label" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`for`（React では `htmlFor`）と `id` 属性を一致させてフォームコントロールと関連付けるか、Label の内側にコントロールを配置します。ラベルをクリックすると関連するコントロールへフォーカスが移動するか状態が切り替わります。

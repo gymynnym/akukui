@@ -1,0 +1,23 @@
+---
+title: Button Group
+description: 関連するボタンを水平または垂直に連結したコントロールとしてまとめます。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+関連するボタンを水平または垂直に連結したコントロールとしてまとめます。
+
+<ComponentExample component="button-group" />
+
+## インストール
+
+<ComponentInstall component="button-group" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`ButtonGroup` の内側に `Button` を配置すると、隣接するボーダーが重なり外側の角だけが丸く整えられます。`aria-label` または `aria-labelledby` でアクセシブルなグループ名を指定してください。
+
+縦方向に並べる場合は `orientation="vertical"` を指定します。`ButtonGroup` を入れ子にすると関連する操作グループ間に余白が入り、静的ラベル要素には `data-slot="button-group-text"` を指定できます。

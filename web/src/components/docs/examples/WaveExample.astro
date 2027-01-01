@@ -1,0 +1,18 @@
+---
+import Wave from '../../../../../registry/effects/astro/components/wave.astro'
+import Example from '../Example.astro'
+
+const markup = `<div class="relative isolate grid h-80 place-items-center">
+  <Wave />
+  <span class="font-mono text-5xl font-bold tracking-tighter">akukui</span>
+</div>`
+---
+
+<Example component="wave" example="wave" markup={markup}>
+  <div class="preview relative isolate h-80">
+    <Wave />
+    <span class="font-mono text-5xl font-bold tracking-tighter" translate="no">
+      akukui
+    </span>
+  </div>
+</Example>

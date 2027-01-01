@@ -1,0 +1,78 @@
+locale.label: 한국어
+sidebar.gettingStarted: 시작하기
+sidebar.components: 컴포넌트
+sidebar.effects: 이펙트
+nav.main: 주요 탐색
+footer.relatedSites: 관련 사이트
+theme.darkMode: 다크 모드
+search.trigger: Search...
+search.title: 문서 검색
+search.placeholder: 문서 검색...
+search.close: 검색 닫기
+search.searching: 검색 중...
+search.empty: 검색 결과가 없습니다.
+search.results: 검색 결과
+search.navigate: 이동
+search.open: 열기
+tabs.framework: 프레임워크
+tabs.package-manager: 패키지 매니저
+code.copy: 코드 복사
+code.copied: 코드를 복사했습니다
+code.copyError: 복사에 실패했습니다. 코드를 직접 선택해 복사하세요.
+code.view: 코드 보기
+code.hide: 코드 숨기기
+install.source: 컴포넌트 소스
+style.pickerLabel: 스타일
+style.unavailable: 이 스타일은 해당 컴포넌트를 지원하지 않습니다.
+style.basic.description: 무채색 팔레트, 중간 굵기 라벨과 부드러운 모서리를 적용한 스타일입니다.
+style.glass.description: 무채색 표면, 파란색 기본 동작과 은은한 배경 흐림 효과를 조합한 스타일입니다.
+style.tactile.description: 상단 하이라이트, 음각 입력 필드와 탄성 눌림 피드백을 적용한 입체 스타일입니다.
+create.title: Create
+create.customize: 커스터마이징
+create.framework: 프레임워크
+create.style: 스타일
+create.baseColor: 기본 색상
+create.primaryColor: 강조 색상
+create.radius: 모서리 반경
+create.iconLibrary: 아이콘 라이브러리
+create.option.default: 기본값
+create.randomize: 구성 무작위 선택
+create.reset: 기본값으로 초기화
+create.copyCommand: Copy Command
+create.copied: 복사 완료
+create.dialog.title: 레지스트리 프리셋 설치
+create.dialog.description: 선택한 프레임워크의 CLI 명령을 실행하고 필요한 경우 토큰 재정의를 적용하세요.
+create.dialog.close: 대화상자 닫기
+create.dialog.registryCommand: 레지스트리 설치 명령
+create.dialog.themeCss: 테마 토큰 재정의 (src/akukui.css)
+create.dialog.themeCssHint: src/akukui.css를 불러온 뒤에 아래 CSS를 추가해 선택한 토큰을 적용하세요.
+create.dialog.themeCssDefault: 스타일 기본 토큰을 적용 중입니다. 색상 또는 모서리 반경을 변경하면 재정의 CSS가 생성됩니다.
+create.dialog.iconPackage: 아이콘 라이브러리 설치
+create.dialog.presetJson: preset JSON 열기
+create.dialog.copy: 복사
+create.dialog.copyCss: CSS 복사
+effects.generate: 생성하기
+effects.intensity: 반짝임 강도
+effects.still: 정지
+
+sidebar.demo.workspace: 워크스페이스
+sidebar.demo.inbox: 받은 편지함
+sidebar.demo.assigned: 내 담당
+sidebar.demo.starred: 즐겨찾기
+sidebar.demo.archive: 보관함
+sidebar.demo.teams: 팀
+sidebar.demo.team: 고객 지원
+sidebar.demo.toggle: 사이드바 전환
+sidebar.demo.close: 사이드바 닫기
+sidebar.demo.access: 워크스페이스 접근 권한
+sidebar.demo.accessDetail: 새 팀원을 초대해 주세요
+sidebar.demo.report: 주간 보고서
+sidebar.demo.reportDetail: 최근 활동 내역을 내보내 주세요
+sidebar.demo.sync: 캘린더 동기화
+sidebar.demo.syncDetail: 공유 캘린더를 다시 연결해 주세요
+sidebar.demo.password: 비밀번호 재설정
+sidebar.demo.passwordDetail: 계정 접근 권한을 복구했습니다
+
+home.title: UI 컴포넌트
+home.description: React, Astro, Svelte 프로젝트에 UI 컴포넌트 소스를 직접 설치하고 수정하세요.
+home.start: 시작하기

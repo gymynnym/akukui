@@ -1,0 +1,23 @@
+---
+title: Alert
+description: Display a callout for important notices or error feedback.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Display a callout for important notices or error feedback.
+
+<ComponentExample component="alert" />
+
+## Installation
+
+<ComponentInstall component="alert" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Alert renders a container with `role="alert"` by default. Compose it with a heading element and a paragraph for the message.
+
+Use `variant="destructive"` for errors or warnings that require attention. Pass `role="status"` for non-urgent updates.

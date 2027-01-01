@@ -1,0 +1,27 @@
+---
+title: Card
+description: 記事の要約やプロジェクトの説明を article 要素としてまとめます。
+---
+
+import BlogExample from '../../../../components/docs/examples/BlogExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+記事の要約やプロジェクトの説明を `article` 要素としてまとめます。
+
+<BlogExample component="card" />
+
+## インストール
+
+<ComponentInstall component="card" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+Card は `article` 要素を描画します。メタデータ用の `header`、タイトル見出し、要約の段落、そして必要に応じて関連リンクをまとめる `footer` で構成します。
+
+周囲の文書構造に合った見出しレベルを選んでください。タイトルは記事詳細へリンクし、追加のリンクには区別できる名前を付けます。
+
+## サイズ
+
+コンパクトな一覧では `size="sm"` を指定します。標準の余白を使う場合は `size` を省略します。

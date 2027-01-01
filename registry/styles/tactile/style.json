@@ -1,0 +1,43 @@
+{
+  "id": "tactile",
+  "name": "Tactile",
+  "description": "Tactile surfaces with specular highlights, recessed inputs and spring press feedback.",
+  "frameworks": ["react", "astro", "svelte"],
+  "components": [
+    "button",
+    "alert",
+    "badge",
+    "button-group",
+    "card",
+    "checkbox",
+    "input",
+    "input-group",
+    "kbd",
+    "label",
+    "progress",
+    "separator",
+    "skeleton",
+    "slider",
+    "switch",
+    "textarea",
+    "toggle",
+    "combobox",
+    "command",
+    "context-menu",
+    "dialog",
+    "dropdown-menu",
+    "hover-card",
+    "popover",
+    "select",
+    "sidebar",
+    "tabs",
+    "toggle-group",
+    "tooltip"
+  ],
+  "theme": {
+    "baseColors": ["blue"],
+    "fonts": ["sans"],
+    "modes": ["light", "dark"]
+  },
+  "preview": "button"
+}

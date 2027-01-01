@@ -1,0 +1,146 @@
+---
+import { messages } from '../../locales'
+import { supportedStyles } from '../../style-support'
+import FrameworkCode from './FrameworkCode.astro'
+import StylePicker from './StylePicker.astro'
+import { effects, type Framework } from './styles'
+
+interface Props {
+  component: string
+  example: string
+  markup: string
+  imports?: string[]
+  reactMarkup?: string
+  reactImports?: string[]
+  showStylePicker?: boolean
+}
+
+const { component, example, markup, imports = [component], reactMarkup } = Astro.props
+const t = messages(Astro.locals.starlightRoute.locale)
+const titleCase = (id: string) =>
+  id
+    .split('-')
+    .map((part) => part[0].toUpperCase() + part.slice(1))
+    .join('')
+const name = titleCase(component)
+const effect = effects.components.includes(component)
+const frameworks = effect ? effects.frameworks : supportedStyles(component)[0].frameworks
+
+function exampleCode(framework: Framework) {
+  if (framework === 'react') {
+    const reactImports = imports
+      .map((id) => {
+        const names = id === component ? Astro.props.reactImports : undefined
+        const specifiers = names ? '\n  ' + names.join(',\n  ') + ',\n' : ' ' + titleCase(id) + ' '
+        return `import {${specifiers}} from "@/components/ui/${id}"`
+      })
+      .join('\n')
+    const jsx = (reactMarkup ?? markup)
+      .replaceAll('class=', 'className=')
+      .replaceAll(' for=', ' htmlFor=')
+      .split('\n')
+      .map((line) => '    ' + line)
+      .join('\n')
+    return `${reactImports}
+
+export function ${name}Demo() {
+  return (
+${jsx}
+  )
+}`
+  }
+  const frameworkImports =
+    framework === 'astro'
+      ? `---\n${imports.map((id) => `import ${titleCase(id)} from "@/components/ui/${id}.astro"`).join('\n')}\n---`
+      : `<script lang="ts">\n${imports.map((id) => `  import ${titleCase(id)} from "$lib/components/ui/${id}.svelte"`).join('\n')}\n</script>`
+  return frameworkImports + '\n\n' + markup
+}
+---
+
+{!effect && Astro.props.showStylePicker !== false && <StylePicker component={component} />}
+<div class="example not-content" data-pagefind-ignore>
+  <slot />
+  <div class="code" id={'code-' + example}>
+    <FrameworkCode frameworks={frameworks} code={exampleCode} />
+  </div>
+  <button class="expand" type="button" aria-expanded="false" aria-controls={'code-' + example}>
+    <span>{t('code.view')}</span>
+    <span>{t('code.hide')}</span>
+  </button>
+</div>
+
+<script>
+  for (const button of document.querySelectorAll<HTMLButtonElement>('.example .expand')) {
+    button.addEventListener('click', () => {
+      button.setAttribute('aria-expanded', String(button.getAttribute('aria-expanded') !== 'true'))
+    })
+  }
+</script>
+
+<style>
+  .example {
+    position: relative;
+    margin-top: 1.25rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 0.875rem;
+    overflow: hidden;
+    background: var(--sl-color-bg);
+  }
+  .example :global(.preview) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    align-content: center;
+    padding: 2.5rem clamp(0.625rem, 3vw, 1.5rem);
+    min-height: 15rem;
+    background: var(--sl-color-bg);
+    border-bottom: 1px solid var(--sl-color-hairline);
+  }
+  .code:has(+ [aria-expanded='false']) {
+    max-height: 10.5rem;
+    overflow: clip;
+    mask-image: linear-gradient(black 55%, transparent 95%);
+  }
+  .expand {
+    display: block;
+    cursor: pointer;
+    margin: 0 auto 1rem;
+    border: 1px solid var(--sl-color-hairline);
+    border-radius: 999px;
+    padding: 0.375rem 0.875rem;
+    font: 500 0.8125rem/1.25rem var(--__sl-font);
+    color: var(--sl-color-white);
+    background: var(--sl-color-bg);
+    box-shadow: 0 1px 2px rgb(0 0 0 / 6%);
+    transition:
+      background-color 150ms ease,
+      transform 120ms var(--ease-out);
+  }
+  .expand:active {
+    transform: scale(0.97);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .expand:hover {
+      background: var(--sl-color-gray-6);
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .expand {
+      transition: none;
+    }
+    .expand:active {
+      transform: none;
+    }
+  }
+  .expand[aria-expanded='false'] {
+    position: absolute;
+    bottom: 0;
+    inset-inline: 0;
+    width: fit-content;
+  }
+  [aria-expanded='true'] span:first-child,
+  [aria-expanded='false'] span:last-child {
+    display: none;
+  }
+</style>

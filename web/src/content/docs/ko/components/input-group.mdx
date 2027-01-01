@@ -1,0 +1,23 @@
+---
+title: Input Group
+description: 입력 필드나 텍스트 영역을 앞뒤 또는 상하 애드온과 하나의 컨트롤로 결합합니다.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+입력 필드나 텍스트 영역을 앞뒤 또는 상하 애드온과 하나의 컨트롤로 결합합니다.
+
+<ComponentExample component="input-group" />
+
+## 설치
+
+<ComponentInstall component="input-group" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+`InputGroup` 안에 `Input`이나 `Textarea`를 배치하고, 접두사, 접미사, 단축키 표시, 작은 액션 버튼은 `data-slot="input-group-addon"` 요소로 감싸서 구성합니다.
+
+내부 컨트롤의 포커스, `aria-invalid="true"`, `disabled` 상태는 바깥 `InputGroup` 컨테이너에 자동으로 반영됩니다. 한 줄 입력에는 `size`로 `sm`, `default`, `lg`를 지정하고, `Textarea`와 조합하는 상하 바에는 `data-align="block-start"` 또는 `data-align="block-end"`를 지정합니다.

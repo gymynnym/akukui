@@ -1,0 +1,21 @@
+---
+title: Wave
+description: Add the rolling wave of dots from the akukui home page behind your content.
+---
+
+import WaveExample from '../../../../components/docs/examples/WaveExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Add the rolling wave of dots from the akukui home page behind your content.
+
+<WaveExample />
+
+## Installation
+
+<ComponentInstall component="wave" />
+
+Place `<Wave />` inside a container with `relative isolate` and a nonzero height. The dots inherit the text color and let clicks pass through to links and buttons.
+
+Use `<Wave still />` for a static wave. Wave also respects the system reduced motion preference and pauses when it scrolls out of view or the tab is hidden.
+
+The command installs the component with `wave.css` and `wave-renderer.ts`. No style preset is required.

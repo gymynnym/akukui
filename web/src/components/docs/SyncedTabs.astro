@@ -1,0 +1,26 @@
+---
+import Tabs from '../../../../registry/styles/basic/astro/components/tabs.astro'
+import { messages } from '../../locales'
+import BrandIcon, { type BrandIconName } from './BrandIcon.astro'
+
+interface Props {
+  syncKey: 'framework' | 'package-manager'
+  tabs: { label: string; icon: BrandIconName }[]
+}
+
+const { syncKey, tabs } = Astro.props
+const t = messages(Astro.locals.starlightRoute.locale)
+const items = tabs.map(({ label }) => ({ value: label, label }))
+const panels = await Promise.all(tabs.map((_, i) => Astro.slots.render('panel-' + i)))
+---
+
+<Tabs syncKey={syncKey} items={items} label={t('tabs.' + syncKey)}>
+  {tabs.map(({ icon }, i) => (
+    <Fragment slot={'icon-' + i}>
+      <BrandIcon name={icon} />
+    </Fragment>
+  ))}
+  {panels.map((panel, i) => (
+    <Fragment slot={'panel-' + i} set:html={panel} />
+  ))}
+</Tabs>

@@ -1,0 +1,58 @@
+---
+import { messages } from '../../locales'
+import { styles as registeredStyles } from '../../style-support'
+import CreateStudio from './CreateStudio'
+import type { CreateLabels } from './labels'
+
+const t = messages(Astro.locals.starlightRoute.locale)
+
+const styleOptions = registeredStyles.map(({ id, name, description, frameworks, components }) => {
+  const key = `style.${id}.description`
+  const localizedDescription = t(key) === key ? description : t(key)
+  return {
+    id,
+    name,
+    description: localizedDescription,
+    frameworks,
+    components,
+  }
+})
+
+const presetPaths = registeredStyles
+  .flatMap(({ id, frameworks }) => frameworks.map((framework) => `/r/${framework}/${id}/preset.json`))
+  .sort()
+
+const labels: CreateLabels = {
+  title: t('create.title'),
+  customize: t('create.customize'),
+  framework: t('create.framework'),
+  style: t('create.style'),
+  baseColor: t('create.baseColor'),
+  primaryColor: t('create.primaryColor'),
+  radius: t('create.radius'),
+  iconLibrary: t('create.iconLibrary'),
+  defaultOption: t('create.option.default'),
+  randomize: t('create.randomize'),
+  reset: t('create.reset'),
+  copyCommand: t('create.copyCommand'),
+  copied: t('create.copied'),
+  copyFailed: t('code.copyError'),
+  dialogTitle: t('create.dialog.title'),
+  dialogDescription: t('create.dialog.description'),
+  dialogClose: t('create.dialog.close'),
+  registryCommandLabel: t('create.dialog.registryCommand'),
+  themeCssLabel: t('create.dialog.themeCss'),
+  themeCssHint: t('create.dialog.themeCssHint'),
+  themeCssDefaultNote: t('create.dialog.themeCssDefault'),
+  iconPackageLabel: t('create.dialog.iconPackage'),
+  presetJsonLink: t('create.dialog.presetJson'),
+  copy: t('create.dialog.copy'),
+  copyCss: t('create.dialog.copyCss'),
+}
+
+const siteOrigin = (Astro.site ?? new URL('https://ui.akuk.in')).origin
+---
+
+<div class="create-page-root not-content" data-create-presets={presetPaths.join(',')} data-pagefind-ignore>
+  <CreateStudio styles={styleOptions} siteOrigin={siteOrigin} labels={labels} client:load />
+</div>

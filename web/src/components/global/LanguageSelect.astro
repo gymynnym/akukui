@@ -1,0 +1,32 @@
+---
+import enFlag from '../../assets/flags/en.svg?url'
+import jaFlag from '../../assets/flags/ja.svg?url'
+import koFlag from '../../assets/flags/ko.svg?url'
+import { type Locale, localeEntry, resolveLocale, supportedLocales } from '../../locales'
+import LanguageSelectReact from './LanguageSelect'
+
+const flags: Record<Locale, string> = {
+  en: enFlag,
+  ko: koFlag,
+  ja: jaFlag,
+}
+
+const activeLocale = resolveLocale(Astro.locals.starlightRoute.locale)
+const pathname = Astro.url.pathname
+const stripped = pathname.replace(/^\/(en|ko|ja)(?=\/|$)/, '') || '/'
+const basePath = stripped.startsWith('/') ? stripped : '/' + stripped
+
+const options = supportedLocales.map((code) => {
+  const { label } = localeEntry(code)
+  const href = basePath === '/' ? `/${code}/` : `/${code}${basePath}`
+  return { code, flag: flags[code], label, href }
+})
+const current = options.find((option) => option.code === activeLocale)?.href ?? options[0].href
+---
+
+<LanguageSelectReact
+  label={Astro.locals.t('languageSelect.accessibleLabel')}
+  current={current}
+  options={options.map(({ href, flag, label }) => ({ href, flag, label }))}
+  client:load
+/>

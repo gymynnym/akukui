@@ -1,0 +1,27 @@
+---
+title: Card
+description: Group a post summary or project description in an article.
+---
+
+import BlogExample from '../../../../components/docs/examples/BlogExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Group a post summary or project description in an article.
+
+<BlogExample component="card" />
+
+## Installation
+
+<ComponentInstall component="card" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Card renders an article. Compose it with a header for metadata, a heading for the title, a paragraph for the summary and an optional footer for related links.
+
+Choose a heading level that follows the surrounding document. Link the title to the full post and give each additional link a distinct name.
+
+## Size
+
+Use `size="sm"` for compact lists. Omit `size` for the default spacing.

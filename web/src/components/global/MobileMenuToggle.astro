@@ -1,0 +1,51 @@
+<button
+  type="button"
+  class="sl-menu-button sl-flex md:sl-hidden print:hidden size-[var(--sl-menu-button-size)] cursor-pointer items-center justify-center rounded-[0.625rem] border border-transparent bg-transparent p-0 text-[var(--sl-color-gray-2)] [-webkit-tap-highlight-color:transparent] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--sl-color-white)] active:bg-[var(--sl-color-gray-6)] has-[~_:popover-open]:bg-[var(--sl-color-gray-6)] motion-safe:transition-colors motion-safe:duration-150 [@media(hover:hover)_and_(pointer:fine)]:hover:bg-[color-mix(in_srgb,var(--sl-color-white)_7%,var(--sl-color-bg))] max-[49.999rem]:after:absolute max-[49.999rem]:after:-inset-[5px] max-[49.999rem]:after:rounded-[inherit] max-[49.999rem]:after:content-['']"
+  popovertarget="starlight__sidebar"
+  aria-label={Astro.locals.t('menuButton.accessibleLabel')}
+>
+  <svg width="16" height="16" viewBox="0 0 16 16" aria-hidden="true">
+    <path d="M2 4h12" />
+    <path d="M2 8h12" />
+    <path d="M2 12h12" />
+  </svg>
+</button>
+
+<style>
+  button {
+    position: fixed;
+    z-index: var(--sl-z-index-navbar);
+    top: calc((var(--sl-nav-height) - var(--sl-menu-button-size)) / 2);
+    inset-inline-end: var(--sl-nav-pad-x);
+    align-items: center;
+    justify-content: center;
+  }
+  path {
+    stroke: currentColor;
+    stroke-width: 1.2;
+    stroke-linecap: round;
+    transform-box: fill-box;
+    transform-origin: center;
+  }
+  button:has(~ :global(:popover-open)) path:first-child {
+    transform: translateY(4px) rotate(45deg);
+  }
+  button:has(~ :global(:popover-open)) path:nth-child(2) {
+    opacity: 0;
+  }
+  button:has(~ :global(:popover-open)) path:last-child {
+    transform: translateY(-4px) rotate(-45deg);
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    button:not(:focus-visible) path {
+      transition:
+        transform 160ms var(--ease-out),
+        opacity 100ms ease;
+    }
+  }
+  @media (width < 50rem) {
+    :global(body:has(#starlight__sidebar:popover-open)) {
+      overflow: hidden;
+    }
+  }
+</style>

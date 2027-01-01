@@ -1,0 +1,23 @@
+---
+title: Slider
+description: トラックに沿って数値や範囲を選択します。
+---
+
+import SliderExample from '../../../../components/docs/examples/SliderExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+トラックに沿って数値や範囲を選択します。
+
+<SliderExample />
+
+## インストール
+
+<ComponentInstall component="slider" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+必ず `aria-label` または `aria-labelledby` でアクセシブルな名前を指定してください。
+
+React は Base UI Slider をラップし、単一値と複数サムの範囲指定（`defaultValue={[25, 75]}`）に対応します。Astro と Svelte はネイティブの range 入力を描画し、Svelte では `bind:value` を利用できます。

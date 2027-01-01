@@ -1,0 +1,37 @@
+---
+import StarlightPage from '@astrojs/starlight/components/StarlightPage.astro'
+import { messages, type Locale } from '../../locales'
+import Wave from './Wave.astro'
+
+interface Props {
+  locale: Locale
+}
+const { locale } = Astro.props
+const t = messages(locale)
+---
+
+<StarlightPage
+  frontmatter={{
+    title: t('home.title'),
+    description: t('home.description'),
+    template: 'splash',
+    pagefind: false,
+  }}
+>
+  <Wave locale={locale} />
+</StarlightPage>
+
+<style>
+  :global(main:has(.hero-wave) > .content-panel:first-child) {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    padding: 0;
+  }
+  :global(:root main .sl-markdown-content:has(.hero-wave)) {
+    max-width: none;
+    padding: 0;
+  }
+</style>

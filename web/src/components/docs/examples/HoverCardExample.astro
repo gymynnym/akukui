@@ -1,0 +1,22 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['hover-card'])
+---
+
+<Example
+  component="hover-card"
+  example="hover-card"
+  markup={`<HoverCard label="akukui" href="/">A component registry for React, Astro and Svelte.</HoverCard>`}
+>
+  {sets.map(({ style: { id }, components: { 'hover-card': HoverCard } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <HoverCard label="akukui" href="/">
+          A component registry for React, Astro and Svelte.
+        </HoverCard>
+      </div>
+    </div>
+  ))}
+</Example>

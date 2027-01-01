@@ -1,0 +1,23 @@
+---
+title: Skeleton
+description: コンテンツの読み込み中にレイアウト領域を確保するプレースホルダーを表示します。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+コンテンツの読み込み中にレイアウト領域を確保するプレースホルダーを表示します。
+
+<ComponentExample component="skeleton" />
+
+## インストール
+
+<ComponentInstall component="skeleton" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`h-4 w-3/4` や `size-10 rounded-full` などのユーティリティクラスで実際のコンテンツと同じサイズと形状を指定し、レイアウトシフトを防ぎます。
+
+Skeleton はデフォルトで `aria-hidden="true"` を設定し、`prefers-reduced-motion: reduce` が有効な環境ではパルスアニメーションを無効にします。

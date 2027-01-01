@@ -1,0 +1,27 @@
+---
+import Example from '../Example.astro'
+import { styleSets } from '../styles'
+
+const sets = styleSets(['dropdown-menu'])
+---
+
+<Example
+  component="dropdown-menu"
+  example="dropdown-menu"
+  markup={`<DropdownMenu label="Actions" items={[{ value: "edit", label: "Edit" }, { value: "duplicate", label: "Duplicate" }, { value: "delete", label: "Delete", destructive: true }]} />`}
+>
+  {sets.map(({ style: { id }, components: { 'dropdown-menu': DropdownMenu } }) => (
+    <div data-preview-style={id}>
+      <div class="preview">
+        <DropdownMenu
+          label="Actions"
+          items={[
+            { value: 'edit', label: 'Edit' },
+            { value: 'duplicate', label: 'Duplicate' },
+            { value: 'delete', label: 'Delete', destructive: true },
+          ]}
+        />
+      </div>
+    </div>
+  ))}
+</Example>

@@ -1,0 +1,23 @@
+---
+title: Skeleton
+description: Reserve layout space with a placeholder while content loads.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Reserve layout space with a placeholder while content loads.
+
+<ComponentExample component="skeleton" />
+
+## Installation
+
+<ComponentInstall component="skeleton" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Control the dimensions and shape with utility classes such as `h-4 w-3/4` or `size-10 rounded-full` so the placeholder matches the incoming content and avoids layout shift.
+
+Skeleton sets `aria-hidden="true"` by default and disables its pulse animation when `prefers-reduced-motion: reduce` is active.

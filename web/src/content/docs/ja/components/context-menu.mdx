@@ -1,0 +1,17 @@
+---
+title: Context Menu
+description: トリガーを右クリックして操作一覧を開きます。
+---
+
+import ContextMenuExample from '../../../../components/docs/examples/ContextMenuExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+トリガーを右クリックして操作一覧を開きます。 React と Svelte は `onAction(value)` を呼び出します。Astro は `action` イベントの `detail` で値を通知します。
+
+<ContextMenuExample />
+
+## インストール
+
+<ComponentInstall component="context-menu" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を一度だけ読み込みます。

@@ -1,0 +1,23 @@
+---
+title: Progress
+description: 時間のかかる処理の進捗状況をバーで表示します。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+時間のかかる処理の進捗状況をバーで表示します。
+
+<ComponentExample component="progress" />
+
+## インストール
+
+<ComponentInstall component="progress" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`min`（`0`）から `max`（`100`）の間の数値を `value` に渡します。総所要時間が不明な場合は `value={null}` を渡して不確定バーを表示します。
+
+必ず `aria-label` または `aria-labelledby` でアクセシブルな名前を指定してください。

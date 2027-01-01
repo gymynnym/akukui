@@ -1,0 +1,29 @@
+---
+title: Badge
+description: 記事、トピック、プロジェクトのステータスをラベルとして表示します。
+---
+
+import BlogExample from '../../../../components/docs/examples/BlogExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+記事、トピック、プロジェクトのステータスをラベルとして表示します。
+
+<BlogExample component="badge" />
+
+## インストール
+
+<ComponentInstall component="badge" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+注目のラベルには `default`、トピックには `outline`、補足情報には `secondary` を指定します。色だけで意味が伝わらない状況を避けるため、必ずテキストラベルを含めてください。 警告には `destructive`、背景のないラベルには `ghost`、リンクを強調する場合は `link` を指定します。
+
+Badge はデフォルトで `span` 要素を描画します。トピックページへ遷移させる場合はリンク要素で囲んで配置します。React では Base UI の `render` prop にリンク要素を渡すこともできます。
+
+```tsx
+<Badge variant="outline" render={<a href="/topics/astro/" />}>
+  Astro
+</Badge>
+```

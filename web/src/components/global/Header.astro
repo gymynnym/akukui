@@ -1,0 +1,179 @@
+---
+import { getCollection } from 'astro:content'
+import { messages, resolveLocale } from '../../locales'
+import '../../../../registry/shared/tokens.css'
+import '../../../../registry/styles/basic/tokens.css'
+import LanguageSelect from './LanguageSelect.astro'
+import Search from './Search'
+import ThemeToggle from './ThemeToggle.astro'
+
+const { siteTitle, entry, sidebar, locale } = Astro.locals.starlightRoute
+const activeLocale = resolveLocale(locale)
+const t = messages(locale)
+const prefix = `/${activeLocale}/`
+const docsHref = `${prefix}components/button/`
+const createHref = `${prefix}create/`
+
+function parseDocId(id: string) {
+  const match = id.match(/^(en|ko|ja)(?:\/(.*))?$/)
+  if (!match) return null
+  const slug = match[2] === 'index' ? '' : (match[2] ?? '')
+  return { docLocale: match[1], slug }
+}
+
+const docs = await getCollection('docs')
+const pageMap = new Map<string, { title: string; url: string; description: string }>()
+for (const doc of docs) {
+  const parsed = parseDocId(doc.id)
+  if (!parsed || parsed.docLocale !== 'en') continue
+  pageMap.set(parsed.slug, {
+    title: doc.data.title,
+    url: parsed.slug ? `${prefix}${parsed.slug}/` : prefix,
+    description: doc.data.description ?? '',
+  })
+}
+if (activeLocale !== 'en') {
+  for (const doc of docs) {
+    const parsed = parseDocId(doc.id)
+    if (!parsed || parsed.docLocale !== activeLocale) continue
+    pageMap.set(parsed.slug, {
+      title: doc.data.title,
+      url: parsed.slug ? `${prefix}${parsed.slug}/` : prefix,
+      description: doc.data.description ?? '',
+    })
+  }
+}
+const pages = Array.from(pageMap.values())
+
+const groups = sidebar.flatMap((group) =>
+  group.type === 'group'
+    ? [
+        {
+          name: group.label,
+          links: group.entries.flatMap((item) =>
+            item.type === 'link' ? [{ title: item.label, url: item.href }] : [],
+          ),
+        },
+      ]
+    : [],
+)
+const isHome = !entry.id || entry.id === activeLocale
+const isCreate = entry.id === 'create' || entry.id.endsWith('/create')
+const searchLabels = {
+  trigger: t('search.trigger'),
+  title: t('search.title'),
+  placeholder: t('search.placeholder'),
+  close: t('search.close'),
+  searching: t('search.searching'),
+  empty: t('search.empty'),
+  results: t('search.results'),
+  navigate: t('search.navigate'),
+  open: t('search.open'),
+}
+---
+
+<div class="masthead">
+  <a class="brand" href={prefix} aria-label={siteTitle} aria-current={isHome ? 'page' : undefined}>
+    <img src="/favicon.png" width="24" height="24" alt="" />
+    <span translate="no">{siteTitle}</span>
+  </a>
+  <nav class="print:hidden" aria-label={t('nav.main')}>
+    <a href={docsHref} aria-current={!isHome && !isCreate ? 'location' : undefined}>
+      docs
+    </a>
+    <a href={createHref} aria-current={isCreate ? 'page' : undefined}>
+      create
+    </a>
+    <div class="actions">
+      <Search pages={pages} groups={groups} labels={searchLabels} client:load />
+      <ThemeToggle />
+      <LanguageSelect />
+    </div>
+  </nav>
+</div>
+
+<style>
+  .masthead,
+  .brand,
+  nav {
+    display: flex;
+    align-items: center;
+    height: 100%;
+  }
+  .masthead {
+    max-width: var(--docs-width);
+    margin-inline: auto;
+    font: 400 0.875rem var(--__sl-font-mono);
+  }
+  a {
+    text-decoration: none;
+    color: var(--sl-color-gray-3);
+    transition: color 150ms ease;
+  }
+  .brand,
+  a[aria-current] {
+    color: var(--sl-color-white);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    a:hover {
+      color: var(--sl-color-white);
+    }
+  }
+  .brand {
+    gap: 0.5rem;
+    font-size: 1rem;
+    font-weight: 500;
+  }
+  .brand span {
+    border-inline-start: 2px solid var(--sl-color-gray-6);
+    padding-inline-start: 0.5rem;
+    line-height: 1;
+  }
+  nav {
+    margin-inline-start: auto;
+    gap: 1.25rem;
+  }
+  .actions {
+    display: flex;
+    align-items: center;
+    gap: var(--sl-nav-gap);
+  }
+  nav a {
+    display: grid;
+    align-items: center;
+    height: var(--sl-nav-height);
+    border-bottom: 1px solid transparent;
+  }
+  nav a[aria-current] {
+    border-color: currentColor;
+  }
+  @media (width < 50rem) {
+    nav {
+      gap: 0.75rem;
+    }
+    .actions {
+      padding-inline-start: 0.5rem;
+      position: relative;
+    }
+    .actions::before {
+      content: '';
+      position: absolute;
+      inset-inline-start: 0;
+      height: 1rem;
+      border-inline-start: 1px solid var(--sl-color-hairline);
+    }
+    :global(:root[data-has-sidebar]) nav :global(.lang-select) {
+      display: none;
+    }
+  }
+  @media (width < 40rem) {
+    .brand span {
+      display: none;
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    a {
+      transition: none;
+    }
+  }
+</style>

@@ -1,0 +1,23 @@
+---
+title: Input Group
+description: 入力欄やテキストエリアを前後または上下のアドオンとひとつのコントロールに統合します。
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+入力欄やテキストエリアを前後または上下のアドオンとひとつのコントロールに統合します。
+
+<ComponentExample component="input-group" />
+
+## インストール
+
+<ComponentInstall component="input-group" />
+
+アプリのエントリーポイントまたはレイアウトで `src/akukui.css` を読み込みます。
+
+## 使い方
+
+`InputGroup` の内側に `Input` または `Textarea` を配置し、プレフィックス、サフィックス、ショートカット表示、コンパクトなボタンを `data-slot="input-group-addon"` 要素で組み合わせます。
+
+内部コントロールのフォーカス、`aria-invalid="true"`、`disabled` 状態は外側の `InputGroup` コンテナへ自動的に反映されます。単一行入力には `size` として `sm`、`default`、`lg` を指定でき、`Textarea` と組み合わせる上下バーには `data-align="block-start"` または `data-align="block-end"` を指定します。

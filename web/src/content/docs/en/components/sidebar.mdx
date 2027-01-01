@@ -1,0 +1,27 @@
+---
+title: Sidebar
+description: Collapse navigation to icons or hide it. On mobile, the sidebar opens over the page.
+---
+
+import SidebarExample from '../../../../components/docs/examples/SidebarExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Collapse navigation to icons or hide it. On mobile, the sidebar opens over the page.
+
+<SidebarExample />
+
+## Installation
+
+<ComponentInstall component="sidebar" />
+
+Import `src/akukui.css` once in your app entry or layout.
+
+## Composition
+
+Sidebar includes its menu button. In React, import `SidebarProvider`, `Sidebar`, `SidebarMenuButton`, `SidebarTrigger` and `SidebarInset` from the same file. Use `useSidebar()` to control desktop and mobile state independently.
+
+For Astro and Svelte, pass `groups` with a `value` and `label` per item. Optional fields include `href`, `badge` and `disabled`. Compose the layout with `header`, `footer`, `toolbar` and `inset`. Supply icons via Astro’s `icon-{value}` slots or Svelte’s `icon` snippet.
+
+- `collapsible` accepts `offcanvas` (default), `icon` or `none`.
+- `variant` accepts `sidebar`, `floating` or `inset`. Set `side="right"` to move the panel to the right.
+- Press Ctrl+B or ⌘B to toggle. Press Esc to dismiss the mobile panel.

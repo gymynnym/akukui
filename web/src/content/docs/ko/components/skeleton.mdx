@@ -1,0 +1,23 @@
+---
+title: Skeleton
+description: 콘텐츠를 불러오는 동안 자리를 확보하는 플레이스홀더를 표시합니다.
+---
+
+import ComponentExample from '../../../../components/docs/examples/ComponentExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+콘텐츠를 불러오는 동안 자리를 확보하는 플레이스홀더를 표시합니다.
+
+<ComponentExample component="skeleton" />
+
+## 설치
+
+<ComponentInstall component="skeleton" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+`h-4 w-3/4`나 `size-10 rounded-full` 같은 유틸리티 클래스로 실제 콘텐츠와 같은 크기와 모양을 지정해 레이아웃 이동을 방지합니다.
+
+Skeleton은 기본적으로 `aria-hidden="true"`를 설정하며, `prefers-reduced-motion: reduce`가 활성화된 환경에서는 펄스 애니메이션을 비활성화합니다.

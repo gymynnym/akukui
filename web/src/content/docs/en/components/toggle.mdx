@@ -1,0 +1,23 @@
+---
+title: Toggle
+description: A two-state button that switches between pressed and unpressed states.
+---
+
+import ToggleExample from '../../../../components/docs/examples/ToggleExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+A two-state button that switches between pressed and unpressed states.
+
+<ToggleExample />
+
+## Installation
+
+<ComponentInstall component="toggle" />
+
+Import `src/akukui.css` in your app entry or layout.
+
+## Usage
+
+Use `variant="outline"` for a bordered control or omit `variant` for a toolbar toggle. Set `size` to `sm`, `default` or `lg`.
+
+React wraps Base UI Toggle (`pressed`, `defaultPressed`, `onPressedChange`). Astro updates `aria-pressed` on each click, and Svelte supports `bind:pressed`.

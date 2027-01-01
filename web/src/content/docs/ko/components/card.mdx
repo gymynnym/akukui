@@ -1,0 +1,27 @@
+---
+title: Card
+description: 글 요약이나 프로젝트 설명을 article 단위로 묶어 표시합니다.
+---
+
+import BlogExample from '../../../../components/docs/examples/BlogExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+글 요약이나 프로젝트 설명을 `article` 단위로 묶어 표시합니다.
+
+<BlogExample component="card" />
+
+## 설치
+
+<ComponentInstall component="card" />
+
+앱 진입점 또는 레이아웃에서 `src/akukui.css`를 불러옵니다.
+
+## 사용법
+
+Card는 `article` 요소를 렌더링합니다. 메타데이터용 `header`, 제목 헤딩, 요약 문단, 그리고 필요 시 관련 링크를 담는 `footer`로 구성합니다.
+
+주변 문서 구조에 맞는 헤딩 단계를 선택합니다. 제목은 전체 글로 연결하고, 추가 링크에는 서로 구별되는 이름을 지정합니다.
+
+## 크기
+
+좁은 목록에서는 `size="sm"`을 지정합니다. 기본 여백을 유지하려면 `size`를 생략합니다.

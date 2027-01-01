@@ -1,0 +1,14 @@
+---
+import type { HTMLAttributes } from 'astro/types'
+
+type Props = HTMLAttributes<'label'>
+
+const { class: className, ...props } = Astro.props
+
+const base =
+  'inline-flex items-center gap-[calc(2*var(--aku-space))] text-[var(--aku-foreground)] font-[family-name:var(--aku-sans)] font-medium text-[0.875rem]/[1.4] tracking-[-0.01em] select-none has-[:disabled,[data-disabled]]:cursor-not-allowed has-[:disabled,[data-disabled]]:opacity-50'
+---
+
+<label {...props} class:list={[base, className]} data-akukui="basic" data-slot="label">
+  <slot />
+</label>
