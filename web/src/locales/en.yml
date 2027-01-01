@@ -73,6 +73,5 @@ sidebar.demo.syncDetail: Reconnect the shared calendar
 sidebar.demo.password: Password reset
 sidebar.demo.passwordDetail: Account access restored
 
-home.title: UI components
 home.description: Install customizable UI components for React, Astro, and Svelte directly into your project.
 home.start: Get started

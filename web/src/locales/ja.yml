@@ -73,6 +73,5 @@ sidebar.demo.syncDetail: 共有カレンダーを再接続してください
 sidebar.demo.password: パスワードの再設定
 sidebar.demo.passwordDetail: アカウントを復旧しました
 
-home.title: UI コンポーネント
 home.description: React、Astro、Svelte のプロジェクトに UI コンポーネントのソースを直接インストールして編集できます。
 home.start: はじめる

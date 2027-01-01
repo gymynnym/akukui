@@ -73,6 +73,5 @@ sidebar.demo.syncDetail: 공유 캘린더를 다시 연결해 주세요
 sidebar.demo.password: 비밀번호 재설정
 sidebar.demo.passwordDetail: 계정 접근 권한을 복구했습니다
 
-home.title: UI 컴포넌트
 home.description: React, Astro, Svelte 프로젝트에 UI 컴포넌트 소스를 직접 설치하고 수정하세요.
 home.start: 시작하기

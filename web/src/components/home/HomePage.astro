@@ -12,10 +12,11 @@ const t = messages(locale)
 
 <StarlightPage
   frontmatter={{
-    title: t('home.title'),
+    title: 'akukui',
     description: t('home.description'),
     template: 'splash',
     pagefind: false,
+    head: [{ tag: 'title', content: 'akukui' }],
   }}
 >
   <Wave locale={locale} />
