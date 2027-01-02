@@ -1,0 +1,25 @@
+---
+title: Firework
+description: コンテナ内または画面全体に、打ち上げ軌跡と放射状に広がる花火エフェクトを表示します。
+---
+
+import FireworkExample from '../../../../components/docs/examples/FireworkExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+コンテナ内または画面全体に、打ち上げ軌跡と放射状に広がる花火エフェクトを表示します。
+
+<FireworkExample />
+
+## インストール
+
+<ComponentInstall component="firework" />
+
+高さのある親要素に `relative` を指定して `<Firework />` を配置するか、`global` を指定してビューポート全体に広げます。キャンバスはポインターイベントを透過するため、リンクやボタンのクリックを妨げません。
+
+`variant` で花火のパターン（`mixed`、`chrysanthemum`、`willow`、`ring`）を選び、`colors` で配色を、`count` で火花の数、`interval` で自動打ち上げの間隔を調整できます。
+
+デフォルトでは要素が画面内に表示されている間、一定間隔で花火を打ち上げます。`manual` を指定すると、React の `ref`、Svelte のコンポーネントバインディング、または Astro の `firework:fire` イベントと `.fire()` メソッドで任意のタイミングに打ち上げられます。`0` から `1` の正規化座標 `x`、`y` を渡すと指定した位置で開きます。
+
+システムで視差効果を減らす設定を有効にしている場合は、打ち上げや飛び散る動きの代わりに穏やかなフェードで表示します。画面外や非表示タブでは一時停止し、すべての火花が消えるとアニメーションループを終了します。
+
+コンポーネントと一緒に `firework.css` と `firework-renderer.ts` がインストールされます。スタイルプリセットは不要です。

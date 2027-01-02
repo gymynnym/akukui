@@ -38,6 +38,8 @@ Badge는 `default`, `outline`, `secondary`, `destructive`, `ghost`, `link` 변�
 
 [Confetti](../../../registry/effects/confetti-renderer.ts)는 `/r/<framework>/effects/confetti.json`에서 설치하며 중앙 축포, 양쪽 축포, 불꽃놀이 빵빠레 효과를 제공한다. UI 별칭 경로에 컴포넌트, `confetti.css`, `confetti-renderer.ts`를 함께 설치하며 테마, 프리셋, Base UI 의존성을 추가하지 않는다. 위치가 지정된 부모 안에 배치하거나 `global`로 화면 전체에 표시한다. `variant`, `count`, `colors`, `manual`을 지정하거나 프레임워크 핸들로 원할 때 발사한다. 동작 줄이기 설정에서는 비행과 회전 대신 투명도 전환으로 표시한다.
 
+[Firework](../../../registry/effects/firework-renderer.ts)는 `/r/<framework>/effects/firework.json`에서 설치하며 로켓 궤적과 방사형 불꽃놀이(`mixed`, `chrysanthemum`, `willow`, `ring`)를 표시한다. UI 별칭 경로에 컴포넌트, `firework.css`, `firework-renderer.ts`를 함께 설치하며 테마, 프리셋, Base UI 의존성을 추가하지 않는다. 위치가 지정된 부모 안에 배치하거나 `global`로 화면 전체에 표시한다. `variant`, `count`, `colors`, `interval`, `manual`을 지정하거나 프레임워크 핸들에 정규화 좌표 `x`, `y`를 전달해 원하는 위치에서 발사한다. 동작 줄이기 설정에서는 상승과 비산 대신 투명도 전환으로 표시한다.
+
 [Starlight](../../../registry/effects)는 `/r/<framework>/effects/starlight.json`에서 별도로 설치한다. UI 별칭 경로에 효과 소스와 직접 불러오는 키프레임 파일 `starlight.css`를 설치하며 테마, 프리셋, Base UI 의존성을 추가하지 않는다. 위치가 지정된 부모 안에 배치하고 `effort`로 반짝임 강도를 조절한다. 별과 빛남 색상은 `currentColor`를 따른다. `still`은 움직이는 별을 숨기고 동작 줄이기 설정은 투명도만 변경한다.
 
 홈 배경인 [Wave](../../../registry/effects/wave-renderer.ts)는 `/r/<framework>/effects/wave.json`에서 설치한다. UI 별칭 경로에 컴포넌트, `wave.css`, `wave-renderer.ts`를 함께 설치한다. 부모에 높이를 지정하고 `relative isolate`를 적용한다. 점은 글자 색상을 따르며 `still`을 지정하거나 시스템에서 동작 줄이기를 활성화하면 파도가 정지한다.

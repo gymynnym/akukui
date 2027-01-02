@@ -58,6 +58,10 @@ effects.celebrate: 축하하기
 effects.burst: 중앙 축포
 effects.cannons: 양쪽 축포
 effects.fireworks: 불꽃놀이
+effects.launch: 불꽃 쏘기
+effects.chrysanthemum: 국화
+effects.willow: 버들
+effects.ring: 이중 링
 
 sidebar.demo.workspace: 워크스페이스
 sidebar.demo.inbox: 받은 편지함

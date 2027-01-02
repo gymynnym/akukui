@@ -1,0 +1,75 @@
+---
+import { messages } from '../../../locales'
+import Firework from '../../../../../registry/effects/astro/components/firework.astro'
+import Example from '../Example.astro'
+import { styles } from '../styles'
+
+const t = messages(Astro.locals.starlightRoute.locale)
+const previewStyle = styles[0]
+const Button = previewStyle.Button
+
+const markup = `<div class="relative grid h-80 place-items-center overflow-hidden bg-zinc-950 text-white">
+  <Firework />
+  <button type="button" class="relative">Launch</button>
+</div>`
+
+const variantsMarkup = `<div class="relative flex h-80 items-end justify-center gap-3 overflow-hidden bg-zinc-950 pb-6 text-white">
+  <Firework manual />
+  <button type="button" data-variant="chrysanthemum">Chrysanthemum</button>
+  <button type="button" data-variant="willow">Willow</button>
+  <button type="button" data-variant="ring">Ring</button>
+</div>`
+---
+
+<Example component="firework" example="firework" markup={markup}>
+  <div
+    class="preview dark relative h-80 cursor-crosshair items-end overflow-hidden !bg-zinc-950 bg-[radial-gradient(ellipse_at_bottom,#1e1b4b_0%,#09090b_70%)] text-white"
+    data-firework-preview
+    data-click-launch
+  >
+    <Firework />
+    <Button variant="outline" class="relative" data-fire="mixed">
+      {t('effects.launch')}
+    </Button>
+  </div>
+</Example>
+
+<Example component="firework" example="variants" markup={variantsMarkup}>
+  <div
+    class="preview dark relative h-80 items-end gap-3 overflow-hidden !bg-zinc-950 bg-[radial-gradient(ellipse_at_bottom,#1e1b4b_0%,#09090b_70%)] text-white"
+    data-firework-preview
+  >
+    <Firework manual />
+    <Button variant="outline" class="relative" data-fire="chrysanthemum">
+      {t('effects.chrysanthemum')}
+    </Button>
+    <Button variant="outline" class="relative" data-fire="willow">
+      {t('effects.willow')}
+    </Button>
+    <Button variant="outline" class="relative" data-fire="ring">
+      {t('effects.ring')}
+    </Button>
+  </div>
+</Example>
+
+<script>
+  for (const preview of document.querySelectorAll<HTMLElement>('[data-firework-preview]')) {
+    const firework = preview.querySelector('akukui-firework')
+    if (!firework) continue
+    for (const button of preview.querySelectorAll<HTMLButtonElement>('[data-fire]')) {
+      button.addEventListener('click', (event) => {
+        event.stopPropagation()
+        firework.dispatchEvent(new CustomEvent('firework:fire', { detail: { variant: button.dataset.fire } }))
+      })
+    }
+    if (preview.hasAttribute('data-click-launch')) {
+      preview.addEventListener('click', (event) => {
+        const rect = preview.getBoundingClientRect()
+        if (!rect.width || !rect.height) return
+        const x = (event.clientX - rect.left) / rect.width
+        const y = (event.clientY - rect.top) / rect.height
+        firework.dispatchEvent(new CustomEvent('firework:fire', { detail: { x, y } }))
+      })
+    }
+  }
+</script>

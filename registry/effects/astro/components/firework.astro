@@ -1,0 +1,80 @@
+---
+import './firework.css'
+import type { FireworkVariant } from './firework-renderer'
+
+interface Props {
+  id?: string
+  variant?: FireworkVariant
+  count?: number
+  colors?: string[]
+  interval?: number
+  manual?: boolean
+  global?: boolean
+}
+
+const { id, variant = 'mixed', count, colors, interval, manual = false, global = false } = Astro.props
+---
+
+<akukui-firework id={id} class="contents">
+  <canvas
+    data-slot="firework"
+    aria-hidden="true"
+    data-variant={variant}
+    data-count={count}
+    data-colors={colors?.join('|')}
+    data-interval={interval}
+    data-global={global || undefined}
+    data-manual={manual || undefined}
+  ></canvas>
+</akukui-firework>
+
+<script>
+  import {
+    createFirework,
+    type FireworkController,
+    type FireworkOptions,
+    type FireworkVariant,
+  } from './firework-renderer'
+
+  class AkukuiFirework extends HTMLElement {
+    controller?: FireworkController
+
+    onFire = (event: Event) => {
+      const detail = event instanceof CustomEvent ? (event.detail as FireworkOptions | undefined) : undefined
+      this.fire(detail)
+    }
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')
+      if (!canvas) return
+      const variant = (canvas.dataset.variant as FireworkVariant | undefined) ?? 'mixed'
+      const count = canvas.dataset.count ? Number(canvas.dataset.count) : undefined
+      const interval = canvas.dataset.interval ? Number(canvas.dataset.interval) : undefined
+      const colors = canvas.dataset.colors ? canvas.dataset.colors.split('|') : undefined
+      this.controller = createFirework(canvas, {
+        variant,
+        count: count && Number.isFinite(count) ? count : undefined,
+        interval: interval && Number.isFinite(interval) ? interval : undefined,
+        colors,
+        manual: canvas.hasAttribute('data-manual'),
+      })
+      this.addEventListener('firework:fire', this.onFire)
+    }
+
+    fire(options?: FireworkOptions) {
+      this.controller?.fire(options)
+    }
+
+    clear() {
+      this.controller?.clear()
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('firework:fire', this.onFire)
+      this.controller?.destroy()
+      this.controller = undefined
+    }
+  }
+
+  if (!customElements.get('akukui-firework')) customElements.define('akukui-firework', AkukuiFirework)
+</script>

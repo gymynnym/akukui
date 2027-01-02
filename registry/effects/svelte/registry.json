@@ -26,6 +26,29 @@
       ]
     },
     {
+      "name": "firework",
+      "title": "Firework",
+      "type": "registry:ui",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/firework.svelte",
+          "target": "firework.svelte",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/firework.css",
+          "target": "firework.css",
+          "type": "registry:ui"
+        },
+        {
+          "path": "components/firework-renderer.ts",
+          "target": "firework-renderer.ts",
+          "type": "registry:ui"
+        }
+      ]
+    },
+    {
       "name": "starlight",
       "title": "Starlight",
       "type": "registry:ui",

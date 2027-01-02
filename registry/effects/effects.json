@@ -1,5 +1,5 @@
 {
   "id": "effects",
   "frameworks": ["astro", "svelte", "react"],
-  "components": ["confetti", "starlight", "wave"]
+  "components": ["confetti", "firework", "starlight", "wave"]
 }

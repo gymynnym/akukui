@@ -58,6 +58,10 @@ effects.celebrate: Celebrate
 effects.burst: Burst
 effects.cannons: Cannons
 effects.fireworks: Fireworks
+effects.launch: Launch
+effects.chrysanthemum: Chrysanthemum
+effects.willow: Willow
+effects.ring: Ring
 
 sidebar.demo.workspace: Workspace
 sidebar.demo.inbox: Inbox

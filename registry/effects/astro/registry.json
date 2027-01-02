@@ -26,6 +26,29 @@
       ]
     },
     {
+      "name": "firework",
+      "title": "Firework",
+      "type": "registry:component",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/firework.astro",
+          "target": "@ui/firework.astro",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/firework.css",
+          "target": "@ui/firework.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/firework-renderer.ts",
+          "target": "@ui/firework-renderer.ts",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
       "name": "starlight",
       "title": "Starlight",
       "type": "registry:component",

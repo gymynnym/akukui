@@ -1,0 +1,25 @@
+---
+title: Firework
+description: Launch glowing rockets and radial firework bursts over a container or the full viewport.
+---
+
+import FireworkExample from '../../../../components/docs/examples/FireworkExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Launch glowing rockets and radial firework bursts over a container or the full viewport.
+
+<FireworkExample />
+
+## Installation
+
+<ComponentInstall component="firework" />
+
+Place `<Firework />` inside a container with `relative` and a nonzero height, or set `global` to cover the entire viewport. Clicks pass through the canvas to underlying links and buttons.
+
+Choose a burst pattern with `variant` (`mixed`, `chrysanthemum`, `willow` or `ring`), customize the palette with `colors`, adjust spark count with `count` and control automatic launch cadence with `interval`.
+
+By default, Firework launches rockets periodically while visible in the viewport. Set `manual` to launch only on demand through the React `ref`, Svelte component binding or Astro `firework:fire` event and `.fire()` method. Pass normalized `x` and `y` coordinates (`0` to `1`) to aim a burst at a specific point.
+
+Firework respects the system reduced motion preference by replacing rocket launches and motion with a gentle opacity bloom, pauses when off screen or hidden and stops its animation loop once all sparks fade.
+
+The command installs the component with `firework.css` and `firework-renderer.ts`. No style preset is required.

@@ -111,6 +111,9 @@ describe('registry install', { concurrency }, () => {
           } else if (item === 'confetti') {
             assert.ok(existsSync(join(cwd, ui, 'confetti-renderer.ts')))
             assert.match(readFileSync(join(cwd, ui, 'confetti.css'), 'utf8'), /pointer-events: none/)
+          } else if (item === 'firework') {
+            assert.ok(existsSync(join(cwd, ui, 'firework-renderer.ts')))
+            assert.match(readFileSync(join(cwd, ui, 'firework.css'), 'utf8'), /pointer-events: none/)
           } else {
             assert.match(
               readFileSync(join(cwd, ui, 'starlight.css'), 'utf8'),
@@ -135,6 +138,13 @@ describe('registry install', { concurrency }, () => {
         if (item === 'confetti') {
           assert.match(html, /<canvas[^>]*data-slot="confetti"[^>]*aria-hidden="true"/)
           assert.match(html, /data-variant="cannons"/)
+          assert.match(html, /data-manual/)
+          assert.match([html, ...assets].join('\n'), /data-global/)
+          return
+        }
+        if (item === 'firework') {
+          assert.match(html, /<canvas[^>]*data-slot="firework"[^>]*aria-hidden="true"/)
+          assert.match(html, /data-variant="willow"/)
           assert.match(html, /data-manual/)
           assert.match([html, ...assets].join('\n'), /data-global/)
           return
@@ -318,6 +328,7 @@ function prepareFixture(cwd: string, framework: keyof typeof extensions, compone
       '<ToggleGroup label="Alignment" variant="outline" spacing={0} items={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} />',
     tooltip: '<Tooltip label="Save">Save changes</Tooltip>',
     confetti: '<div class="relative h-64"><Confetti variant="cannons" /><Confetti manual global /></div>',
+    firework: '<div class="relative h-64"><Firework variant="willow" /><Firework manual global /></div>',
     starlight: '<Starlight effort="max" />',
     wave: '<div class="relative isolate h-64"><Wave /><Wave still /></div>',
     alert: '<Alert variant="destructive"><h4>Error</h4><p>Failed</p></Alert>',
