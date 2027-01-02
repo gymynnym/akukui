@@ -1,0 +1,58 @@
+---
+import { messages } from '../../../locales'
+import Confetti from '../../../../../registry/effects/astro/components/confetti.astro'
+import Example from '../Example.astro'
+import { styles } from '../styles'
+
+const t = messages(Astro.locals.starlightRoute.locale)
+const previewStyle = styles[0]
+const Button = previewStyle.Button
+
+const markup = `<div class="relative grid h-72 place-items-center overflow-hidden">
+  <Confetti variant="cannons" />
+  <button type="button" class="relative">Celebrate</button>
+</div>`
+
+const variantsMarkup = `<div class="relative flex h-72 items-center justify-center gap-3 overflow-hidden">
+  <Confetti manual />
+  <button type="button" data-variant="burst">Burst</button>
+  <button type="button" data-variant="cannons">Cannons</button>
+  <button type="button" data-variant="fireworks">Fireworks</button>
+</div>`
+---
+
+<Example component="confetti" example="confetti" markup={markup}>
+  <div class="preview relative h-72 overflow-hidden" data-confetti-preview>
+    <Confetti variant="cannons" />
+    <Button class="relative" data-fire="cannons">
+      {t('effects.celebrate')}
+    </Button>
+  </div>
+</Example>
+
+<Example component="confetti" example="variants" markup={variantsMarkup}>
+  <div class="preview relative h-72 gap-3 overflow-hidden" data-confetti-preview>
+    <Confetti manual />
+    <Button variant="outline" class="relative" data-fire="burst">
+      {t('effects.burst')}
+    </Button>
+    <Button variant="outline" class="relative" data-fire="cannons">
+      {t('effects.cannons')}
+    </Button>
+    <Button variant="outline" class="relative" data-fire="fireworks">
+      {t('effects.fireworks')}
+    </Button>
+  </div>
+</Example>
+
+<script>
+  for (const preview of document.querySelectorAll<HTMLElement>('[data-confetti-preview]')) {
+    const confetti = preview.querySelector('akukui-confetti')
+    if (!confetti) continue
+    for (const button of preview.querySelectorAll<HTMLButtonElement>('[data-fire]')) {
+      button.addEventListener('click', () => {
+        confetti.dispatchEvent(new CustomEvent('confetti:fire', { detail: { variant: button.dataset.fire } }))
+      })
+    }
+  }
+</script>

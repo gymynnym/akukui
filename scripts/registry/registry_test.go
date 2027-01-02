@@ -204,6 +204,10 @@ func TestStyleUtilityAndEffectInvariants(t *testing.T) {
 				}
 				code := string(codeBytes)
 				switch effect.Name {
+				case "confetti":
+					if len(effect.Files) != 3 || !strings.Contains(code, `aria-hidden="true"`) || !strings.Contains(code, "./confetti-renderer") {
+						t.Fatalf("confetti manifest or canvas invariant failed for %s", entry.Framework)
+					}
 				case "starlight":
 					if len(effect.Files) != 2 || !reducedMotion.MatchString(code) || !strings.Contains(code, "pointer-events-none") {
 						t.Fatalf("starlight accessibility invariant failed for %s", entry.Framework)

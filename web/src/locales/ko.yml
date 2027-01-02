@@ -54,6 +54,10 @@ create.dialog.copyCss: CSS 복사
 effects.generate: 생성하기
 effects.intensity: 반짝임 강도
 effects.still: 정지
+effects.celebrate: 축하하기
+effects.burst: 중앙 축포
+effects.cannons: 양쪽 축포
+effects.fireworks: 불꽃놀이
 
 sidebar.demo.workspace: 워크스페이스
 sidebar.demo.inbox: 받은 편지함

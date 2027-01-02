@@ -54,6 +54,10 @@ create.dialog.copyCss: Copy CSS
 effects.generate: Generate
 effects.intensity: Intensity
 effects.still: Still
+effects.celebrate: Celebrate
+effects.burst: Burst
+effects.cannons: Cannons
+effects.fireworks: Fireworks
 
 sidebar.demo.workspace: Workspace
 sidebar.demo.inbox: Inbox

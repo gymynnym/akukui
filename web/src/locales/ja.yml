@@ -54,6 +54,10 @@ create.dialog.copyCss: CSS をコピー
 effects.generate: 生成する
 effects.intensity: きらめきの強さ
 effects.still: 停止
+effects.celebrate: お祝いする
+effects.burst: バースト
+effects.cannons: 両サイド
+effects.fireworks: 花火
 
 sidebar.demo.workspace: ワークスペース
 sidebar.demo.inbox: 受信トレイ

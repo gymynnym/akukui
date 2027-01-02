@@ -1,0 +1,25 @@
+---
+title: Confetti
+description: コンテナ内または画面全体に、バースト、両サイド、花火の紙吹雪エフェクトを打ち上げます。
+---
+
+import ConfettiExample from '../../../../components/docs/examples/ConfettiExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+コンテナ内または画面全体に、バースト、両サイド、花火の紙吹雪エフェクトを打ち上げます。
+
+<ConfettiExample />
+
+## インストール
+
+<ComponentInstall component="confetti" />
+
+高さのある親要素に `relative` を指定して `<Confetti />` を配置するか、`global` を指定してビューポート全体に広げます。キャンバスはポインターイベントを透過するため、リンクやボタンのクリックを妨げません。
+
+`variant` で演出パターン（`burst`、`cannons`、`fireworks`）を選び、`colors` で配色を、`count` で紙吹雪の数を調整できます。
+
+デフォルトでは要素が画面内に入ったときに自動で一度発射されます。`manual` を指定すると、React の `ref`、Svelte のコンポーネントバインディング、または Astro の `confetti:fire` イベントと `.fire()` メソッドで任意のタイミングに発射できます。
+
+システムで視差効果を減らす設定を有効にしている場合は、飛び散る動きの代わりに穏やかなフェードで表示します。画面外や非表示タブでは一時停止し、すべての紙吹雪が消えるとアニメーションループを終了します。
+
+コンポーネントと一緒に `confetti.css` と `confetti-renderer.ts` がインストールされます。スタイルプリセットは不要です。

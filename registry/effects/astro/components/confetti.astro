@@ -1,0 +1,76 @@
+---
+import './confetti.css'
+import type { ConfettiVariant } from './confetti-renderer'
+
+interface Props {
+  id?: string
+  variant?: ConfettiVariant
+  count?: number
+  colors?: string[]
+  manual?: boolean
+  global?: boolean
+}
+
+const { id, variant = 'burst', count, colors, manual = false, global = false } = Astro.props
+---
+
+<akukui-confetti id={id} class="contents">
+  <canvas
+    data-slot="confetti"
+    aria-hidden="true"
+    data-variant={variant}
+    data-count={count}
+    data-colors={colors?.join('|')}
+    data-global={global || undefined}
+    data-manual={manual || undefined}
+  ></canvas>
+</akukui-confetti>
+
+<script>
+  import {
+    createConfetti,
+    type ConfettiController,
+    type ConfettiOptions,
+    type ConfettiVariant,
+  } from './confetti-renderer'
+
+  class AkukuiConfetti extends HTMLElement {
+    controller?: ConfettiController
+
+    onFire = (event: Event) => {
+      const detail = event instanceof CustomEvent ? (event.detail as ConfettiOptions | undefined) : undefined
+      this.fire(detail)
+    }
+
+    connectedCallback() {
+      const canvas = this.querySelector('canvas')
+      if (!canvas) return
+      const variant = (canvas.dataset.variant as ConfettiVariant | undefined) ?? 'burst'
+      const count = canvas.dataset.count ? Number(canvas.dataset.count) : undefined
+      const colors = canvas.dataset.colors ? canvas.dataset.colors.split('|') : undefined
+      this.controller = createConfetti(canvas, {
+        variant,
+        count: count && Number.isFinite(count) ? count : undefined,
+        colors,
+        manual: canvas.hasAttribute('data-manual'),
+      })
+      this.addEventListener('confetti:fire', this.onFire)
+    }
+
+    fire(options?: ConfettiOptions) {
+      this.controller?.fire(options)
+    }
+
+    clear() {
+      this.controller?.clear()
+    }
+
+    disconnectedCallback() {
+      this.removeEventListener('confetti:fire', this.onFire)
+      this.controller?.destroy()
+      this.controller = undefined
+    }
+  }
+
+  if (!customElements.get('akukui-confetti')) customElements.define('akukui-confetti', AkukuiConfetti)
+</script>

@@ -1,0 +1,25 @@
+---
+title: Confetti
+description: Trigger celebratory confetti bursts, side cannons or fireworks over a container or the full viewport.
+---
+
+import ConfettiExample from '../../../../components/docs/examples/ConfettiExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+Trigger celebratory confetti bursts, side cannons or fireworks over a container or the full viewport.
+
+<ConfettiExample />
+
+## Installation
+
+<ComponentInstall component="confetti" />
+
+Place `<Confetti />` inside a container with `relative` and a nonzero height, or set `global` to cover the entire viewport. Clicks pass through the canvas to underlying links and buttons.
+
+Choose a launch pattern with `variant` (`burst`, `cannons` or `fireworks`), customize the palette with `colors` and adjust particle count with `count`.
+
+By default, Confetti fires once when it enters the viewport. Set `manual` to fire only on demand through the React `ref`, Svelte component binding or Astro `confetti:fire` event and `.fire()` method.
+
+Confetti respects the system reduced motion preference by replacing ballistic movement with a gentle opacity fade, pauses when off screen or hidden and stops its animation loop once all particles settle.
+
+The command installs the component with `confetti.css` and `confetti-renderer.ts`. No style preset is required.

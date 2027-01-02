@@ -1,0 +1,25 @@
+---
+title: Confetti
+description: 컨테이너 또는 화면 전체에 중앙 축포, 양쪽 축포, 불꽃놀이 빵빠레 효과를 터뜨립니다.
+---
+
+import ConfettiExample from '../../../../components/docs/examples/ConfettiExample.astro'
+import ComponentInstall from '../../../../components/docs/ComponentInstall.astro'
+
+컨테이너 또는 화면 전체에 중앙 축포, 양쪽 축포, 불꽃놀이 빵빠레 효과를 터뜨립니다.
+
+<ConfettiExample />
+
+## 설치
+
+<ComponentInstall component="confetti" />
+
+높이가 있는 부모 요소에 `relative`를 적용하고 그 안에 `<Confetti />`를 배치하거나, `global` 속성을 지정해 화면 전체에 표시합니다. 캔버스는 포인터 이벤트를 통과시키므로 아래 링크나 버튼의 클릭을 가로채지 않습니다.
+
+`variant`로 발사 패턴(`burst`, `cannons`, `fireworks`)을 선택하고 `colors`로 색상 팔레트를, `count`로 색종이 개수를 조절합니다.
+
+기본값에서는 요소가 화면에 나타날 때 한 번 자동으로 터집니다. `manual`을 지정하면 React의 `ref`, Svelte 컴포넌트 바인딩 또는 Astro의 `confetti:fire` 이벤트와 `.fire()` 메서드로 원할 때만 발사합니다.
+
+시스템에서 동작 줄이기를 활성화하면 비행과 회전 대신 부드러운 투명도 전환으로 표시하며, 화면 밖으로 벗어나거나 탭이 비활성화되면 일시 정지하고 모든 색종이가 사라지면 애니메이션 루프를 종료합니다.
+
+설치 명령은 컴포넌트와 함께 `confetti.css`, `confetti-renderer.ts`를 설치합니다. 별도의 스타일 프리셋은 필요하지 않습니다.

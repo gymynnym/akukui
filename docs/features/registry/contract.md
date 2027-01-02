@@ -36,6 +36,8 @@ Badge accepts `default`, `outline`, `secondary`, `destructive`, `ghost` and `lin
 
 ## Effects
 
+Install [Confetti](../../../registry/effects/confetti-renderer.ts) from `/r/<framework>/effects/confetti.json` to trigger celebratory confetti bursts, side cannons or fireworks. The component, `confetti.css` and `confetti-renderer.ts` share the UI alias directory without adding theme or Base UI dependencies. Place it inside a positioned container or set `global` for the full viewport. Configure `variant`, `count`, `colors` and `manual`, or fire on demand via the framework handle. Reduced motion replaces ballistic movement with an opacity fade.
+
 Install [Starlight](../../../registry/effects) separately from `/r/<framework>/effects/starlight.json`. The UI alias receives the effect source and the `starlight.css` keyframes it imports. Installation leaves themes and presets unchanged and requires no Base UI dependency. Use a positioned parent and adjust intensity with `effort`. Stars and glow follow `currentColor`. The `still` prop hides animated stars. Reduced motion only changes opacity.
 
 Install [Wave](../../../registry/effects/wave-renderer.ts) from `/r/<framework>/effects/wave.json` to reuse the home page background. The component, `wave.css` and `wave-renderer.ts` share the UI alias directory. Give the parent a height and apply `relative isolate`. The dots inherit the text color. The `still` prop or the system reduced motion preference keeps the wave static.

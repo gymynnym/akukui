@@ -108,6 +108,9 @@ describe('registry install', { concurrency }, () => {
           if (item === 'wave') {
             assert.ok(existsSync(join(cwd, ui, 'wave-renderer.ts')))
             assert.match(readFileSync(join(cwd, ui, 'wave.css'), 'utf8'), /pointer-events: none/)
+          } else if (item === 'confetti') {
+            assert.ok(existsSync(join(cwd, ui, 'confetti-renderer.ts')))
+            assert.match(readFileSync(join(cwd, ui, 'confetti.css'), 'utf8'), /pointer-events: none/)
           } else {
             assert.match(
               readFileSync(join(cwd, ui, 'starlight.css'), 'utf8'),
@@ -129,6 +132,13 @@ describe('registry install', { concurrency }, () => {
           html = (await run(process.execPath, ['dist/render.js'], { cwd })).stdout
         }
         const assets = globSync('dist/**/*.css', { cwd }).map((path) => readFileSync(join(cwd, path), 'utf8'))
+        if (item === 'confetti') {
+          assert.match(html, /<canvas[^>]*data-slot="confetti"[^>]*aria-hidden="true"/)
+          assert.match(html, /data-variant="cannons"/)
+          assert.match(html, /data-manual/)
+          assert.match([html, ...assets].join('\n'), /data-global/)
+          return
+        }
         if (item === 'wave') {
           assert.match(html, /<canvas[^>]*data-slot="wave"[^>]*aria-hidden="true"/)
           assert.match(html, /data-still/)
@@ -307,6 +317,7 @@ function prepareFixture(cwd: string, framework: keyof typeof extensions, compone
     'toggle-group':
       '<ToggleGroup label="Alignment" variant="outline" spacing={0} items={[{ value: "left", label: "Left" }, { value: "center", label: "Center" }, { value: "right", label: "Right" }]} />',
     tooltip: '<Tooltip label="Save">Save changes</Tooltip>',
+    confetti: '<div class="relative h-64"><Confetti variant="cannons" /><Confetti manual global /></div>',
     starlight: '<Starlight effort="max" />',
     wave: '<div class="relative isolate h-64"><Wave /><Wave still /></div>',
     alert: '<Alert variant="destructive"><h4>Error</h4><p>Failed</p></Alert>',

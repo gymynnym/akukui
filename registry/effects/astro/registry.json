@@ -3,6 +3,29 @@
   "homepage": "https://ui.akuk.in",
   "items": [
     {
+      "name": "confetti",
+      "title": "Confetti",
+      "type": "registry:component",
+      "registryDependencies": [],
+      "files": [
+        {
+          "path": "components/confetti.astro",
+          "target": "@ui/confetti.astro",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/confetti.css",
+          "target": "@ui/confetti.css",
+          "type": "registry:file"
+        },
+        {
+          "path": "components/confetti-renderer.ts",
+          "target": "@ui/confetti-renderer.ts",
+          "type": "registry:file"
+        }
+      ]
+    },
+    {
       "name": "starlight",
       "title": "Starlight",
       "type": "registry:component",
